@@ -25,3 +25,8 @@ dist-ssr
 
 
 .env
+# skills instaladas por ferramenta (npx @tech-leads-club/agent-skills)
+.claude/skills/
+.cursor/
+.windsurf/
+.agents/

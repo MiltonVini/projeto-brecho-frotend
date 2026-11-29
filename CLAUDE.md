@@ -31,3 +31,12 @@ Os padrões do projeto estão em `.claude/rules/`:
 - `formularios-e-api.md` — React Hook Form, Axios, autenticação, feedback ao usuário
 - `typescript-e-codigo.md` — tipagem, formatação, idioma
 - `debitos-tecnicos.md` — problemas conhecidos que **não devem ser propagados**
+- `integracao-backend.md` — endpoints, regras de negócio e status codes da API; CORS
+
+## Projetos relacionados
+
+- **API do brechó (backend)**: `/home/milton/projeto-brecho` — Fastify 5 + Prisma + PostgreSQL.
+  Repo `MiltonVini/projeto-brecho-v2` · instruções em `/home/milton/projeto-brecho/CLAUDE.md`.
+  O contrato das rotas é mantido lá em `.claude/rules/api-contract.md`; o resumo para este projeto está em `.claude/rules/integracao-backend.md`.
+- **email-service**: `/home/milton/email-service` — Express + Resend/Nodemailer, consumido daqui por `emailServiceApi` (`POST /emails`).
+
