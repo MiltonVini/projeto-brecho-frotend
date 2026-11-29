@@ -147,7 +147,7 @@ A interface tem três problemas abertos. Credenciais de login são escritas no c
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
 | FSTAB-01 | P1: Sessão segura | Tasks | Pending |
-| FSTAB-02 | P1: Sessão segura | Tasks | Pending |
+| FSTAB-02 | P1: Sessão segura | Implementing | Implemented (T3) |
 | FSTAB-03 | P1: Sessão segura | Implementing | Implemented (T2) |
 | FSTAB-04 | P1: Sessão segura | Implementing | Implemented (T2) |
 | FSTAB-05 | P1: Sessão segura | Tasks | Pending |

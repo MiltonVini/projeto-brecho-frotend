@@ -135,7 +135,7 @@ T11 → T12 → T13
 
 ---
 
-### T3: Proteção das rotas
+### T3: ✅ Proteção das rotas
 
 **What**: Impedir o acesso às rotas internas sem token armazenado.
 **Where**: `src/Routes.tsx`
@@ -145,12 +145,13 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Componente de rota protegida criado e aplicado às rotas `/bags`, `/bag/:id`, `/sales`, `/clients` e `/products`
-- [ ] Sem token armazenado, qualquer uma delas exibe a tela de login
-- [ ] Com token armazenado, a rota é exibida normalmente
-- [ ] Spec `src/Routes.test.tsx` criada cobrindo FSTAB-02
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 3 tests pass (no silent deletions)
+- [x] Componente de rota protegida criado e aplicado às rotas `/bags`, `/bag/:id`, `/sales`, `/clients` e `/products`
+- [x] Sem token armazenado, qualquer uma delas exibe a tela de login
+- [x] Com token armazenado, a rota é exibida normalmente
+- [x] Spec `src/Routes.test.tsx` criada cobrindo FSTAB-02
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 9 tests pass (plano previa 3; a tabela de rotas é exercida com `it.each` nos 5 caminhos protegidos, para o teste falhar se qualquer um perder o `ProtectedRoute`)
+- [x] `AppRoutesTable` exportada sem o `BrowserRouter`, para o teste montar a configuração real em memória em vez de uma tabela fabricada
 
 **Tests**: unit
 **Gate**: quick
