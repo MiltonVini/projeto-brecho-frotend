@@ -111,7 +111,7 @@ T11 → T12 → T13
 
 ---
 
-### T2: Interceptor de resposta para 401
+### T2: ✅ Interceptor de resposta para 401
 
 **What**: Acrescentar interceptor de resposta no axios que limpa o token e redireciona ao receber 401.
 **Where**: `src/lib/axios.ts`
@@ -121,12 +121,12 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Resposta 401 remove `authToken` do `localStorage`
-- [ ] Resposta 401 leva para a tela de login
-- [ ] Respostas de outros status seguem sem alteração
-- [ ] Spec `src/lib/axios.test.ts` criada cobrindo FSTAB-03 e FSTAB-04
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 2 tests pass (no silent deletions)
+- [x] Resposta 401 remove `authToken` do `localStorage`
+- [x] Resposta 401 leva para a tela de login
+- [x] Respostas de outros status seguem sem alteração
+- [x] Spec `src/lib/axios.test.ts` criada cobrindo FSTAB-03 e FSTAB-04
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 3 tests pass (plano previa 2; +1 pelo caso de status diferente de 401, que garante que o interceptor não desloga em qualquer erro)
 
 **Tests**: unit
 **Gate**: quick

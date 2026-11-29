@@ -148,8 +148,8 @@ A interface tem três problemas abertos. Credenciais de login são escritas no c
 | -------------- | ----- | ----- | ------ |
 | FSTAB-01 | P1: Sessão segura | Tasks | Pending |
 | FSTAB-02 | P1: Sessão segura | Tasks | Pending |
-| FSTAB-03 | P1: Sessão segura | Tasks | Pending |
-| FSTAB-04 | P1: Sessão segura | Tasks | Pending |
+| FSTAB-03 | P1: Sessão segura | Implementing | Implemented (T2) |
+| FSTAB-04 | P1: Sessão segura | Implementing | Implemented (T2) |
 | FSTAB-05 | P1: Sessão segura | Tasks | Pending |
 | FSTAB-06 | P1: Cadastro de produto com estoque | Tasks | Pending |
 | FSTAB-07 | P1: Cadastro de produto com estoque | Tasks | Pending |
