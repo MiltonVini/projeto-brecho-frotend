@@ -160,7 +160,7 @@ T11 → T12 → T13
 
 ---
 
-### T4: Limpar o login
+### T4: ✅ Limpar o login
 
 **What**: Remover o registro das credenciais no console e o atraso artificial após autenticar.
 **Where**: `src/Auth.tsx`
@@ -170,12 +170,13 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] `console.log` com os dados do formulário removido
-- [ ] Navegação após autenticar acontece sem `setTimeout`
-- [ ] Falha de autenticação exibe mensagem à pessoa, em vez de apenas registrar no console
-- [ ] Spec `src/Auth.test.tsx` criada cobrindo FSTAB-01 e FSTAB-05
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 5 tests pass (no silent deletions)
+- [x] `console.log` com os dados do formulário removido
+- [x] Navegação após autenticar acontece sem `setTimeout`
+- [x] Falha de autenticação exibe mensagem à pessoa, em vez de apenas registrar no console
+- [x] Spec `src/Auth.test.tsx` criada cobrindo FSTAB-01 e FSTAB-05
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 12 tests pass (plano previa 5; carrega o +1 do T2 e os +6 do `it.each` do T3)
+- [x] Rótulos do formulário ganharam `htmlFor`/`id`, sem o que o teste não alcança os campos pelo nome visível
 
 **Tests**: unit
 **Gate**: quick
