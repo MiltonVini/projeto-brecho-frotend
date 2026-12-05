@@ -54,7 +54,7 @@ A UI precisa respeitar (e exibir o erro de) estas regras, validadas lá:
 
 ## CORS
 
-A API só libera `http://127.0.0.1:5173` e `https://www.unusualshop.com.br` (`src/app.ts` do backend).
+A API só libera as origens da variável `CORS_ORIGINS` do backend (lista separada por vírgula; default `http://127.0.0.1:5173` e `https://www.unusualshop.com.br`). No deploy, a URL da Vercel precisa estar nessa variável no Render.
 Em desenvolvimento, acesse o app por **`http://127.0.0.1:5173`** — por `localhost` a requisição é bloqueada.
 
 ## Ao mexer na integração
