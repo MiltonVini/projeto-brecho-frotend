@@ -475,8 +475,8 @@ Proof: run unit | ✓ NewBag > disables the register button while submitting
 **C26** - "Sair" remove o token e leva para `/` (TEN-01, AC 1)
 Proof: run unit | ✓ Sidebar > removes the token and opens the login screen on sign out
 
-**C27** - `resetBagState` esvazia todo o estado da loja listado em TEN-02 (TEN-02, AC 2)
-Proof: run unit | ✓ bagProvider > clears every piece of store data on reset
+**C27** - Usar "Sair" esvazia todo o estado da loja listado em TEN-02 (TEN-02, AC 2)
+Proof: run unit | ✓ Sidebar > clears every piece of store data when signing out
 
 **C28** - Depois de "Sair" e de entrar com outra conta, `/bags` só mostra as sacolinhas dela (TEN-03, AC 3)
 Proof: run unit | ✓ Sidebar > shows only the next account bags after signing out

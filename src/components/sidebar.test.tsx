@@ -1,5 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
+import { useEffect } from 'react'
+import { UseBag } from '../hooks/bagHooks'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import MockAdapter from 'axios-mock-adapter'
@@ -97,5 +99,88 @@ describe('Sidebar', () => {
     await userEvent.setup().click(screen.getByRole('link', { name: 'Cadastrar Sacolinha' }))
 
     expect(screen.getByText('tela de cadastro de sacolinha')).toBeInTheDocument()
+  })
+
+  it('clears every piece of store data when signing out', async () => {
+    localStorage.setItem('authToken', 'token-loja-a')
+    const bagA = bagsByToken['token-loja-a'][0] as { id: string; client_id: string }
+    mock.onGet(`/bags/${bagA.id}`).reply(200, { ...bagA, total_amount: 30, bagProducts: [] })
+    mock.onGet(`/clients/${bagA.client_id}`).reply(200, { id: bagA.client_id, instagram_name: '@a' })
+    mock.onGet('/clients').reply(200, [{ id: bagA.client_id, instagram_name: '@a' }])
+    mock.onGet('/products').reply(200, [{ id: 'product-1', description: 'Blusa' }])
+    mock.onGet(`/sales/${bagA.id}`).reply(200, [{ id: 1 }])
+    mock.onGet(`clients/${bagA.client_id}/active-bag`).reply(200, bagA)
+
+    function StoreProbe() {
+      const store = UseBag()
+      const { fecthBagDetails, fecthClientInfo, fetchAllClients, fetchAllProducts, fecthSalesByBag, fetchClientActiveBag, setSearchTerm } = store
+
+      useEffect(() => {
+        fecthBagDetails(bagA.id)
+        fecthClientInfo(bagA.client_id)
+        fetchAllClients()
+        fetchAllProducts()
+        fecthSalesByBag(bagA.id)
+        fetchClientActiveBag(bagA.client_id)
+        setSearchTerm('@a')
+      }, [fecthBagDetails, fecthClientInfo, fetchAllClients, fetchAllProducts, fecthSalesByBag, fetchClientActiveBag, setSearchTerm])
+
+      return (
+        <p data-testid="store">
+          {JSON.stringify({
+            bags: store.bags,
+            bagDetails: store.bagDetails,
+            client: store.client,
+            clients: store.clients,
+            products: store.products,
+            bagSales: store.bagSales,
+            clientActiveBag: store.clientActiveBag,
+            filters: store.filters,
+            searchTerm: store.searchTerm,
+          })}
+        </p>
+      )
+    }
+
+    render(
+      <AuthProvider>
+        <BagProvider>
+          <MemoryRouter initialEntries={['/bags']}>
+            <StoreProbe />
+            <Routes>
+              <Route path="/" element={<Auth />} />
+              <Route path="/bags" element={<App />} />
+            </Routes>
+          </MemoryRouter>
+        </BagProvider>
+      </AuthProvider>,
+    )
+    const readStore = () => JSON.parse(screen.getByTestId('store').textContent ?? '{}')
+
+    await waitFor(() => {
+      const store = readStore()
+      expect(store.bags).toHaveLength(1)
+      expect(store.bagDetails).not.toBeNull()
+      expect(store.client).not.toBeNull()
+      expect(store.clients).toHaveLength(1)
+      expect(store.products).toHaveLength(1)
+      expect(store.bagSales).toHaveLength(1)
+      expect(store.clientActiveBag).not.toBeNull()
+      expect(store.searchTerm).toBe('@a')
+    })
+
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Sair' }))
+
+    expect(readStore()).toEqual({
+      bags: [],
+      bagDetails: null,
+      client: null,
+      clients: [],
+      products: [],
+      bagSales: [],
+      clientActiveBag: null,
+      filters: {},
+      searchTerm: '',
+    })
   })
 })

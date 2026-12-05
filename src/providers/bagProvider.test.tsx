@@ -5,6 +5,8 @@ import MockAdapter from 'axios-mock-adapter'
 import { api } from '../lib/axios'
 import { BagProvider } from './bagProvider'
 import { UseBag } from '../hooks/bagHooks'
+import { AuthProvider } from './authProvider'
+import { useAuth } from '../hooks/authHooks'
 
 let mock: MockAdapter
 
@@ -75,25 +77,38 @@ describe('bagProvider', () => {
     expect(result.current.searchTerm).toBe('')
   })
 
-  it('never sends user_id in a request body', async () => {
+  it('never sends user_id in a request body, query or parameter', async () => {
+    localStorage.setItem('authToken', 'token-da-loja')
     mock.onGet('/bags').reply(200, [])
+    mock.onGet('/bags/bag-1').reply(200, { ...bag, total_amount: 0, bagProducts: [] })
     mock.onGet('clients/client-1/active-bag').reply(200, bag)
     mock.onPost().reply(201)
+    mock.onPatch('/bags/bag-1').reply(204)
 
-    const { result } = renderBagProvider()
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <AuthProvider>
+        <BagProvider>{children}</BagProvider>
+      </AuthProvider>
+    )
+    const { result } = renderHook(() => ({ bag: UseBag(), auth: useAuth() }), { wrapper })
     // um user_id vindo do formulário não pode chegar à API: o tenant vem do token
     const withUserId = <T,>(data: T) => ({ ...data, user_id: 'outra-loja' }) as T
 
     await act(async () => {
-      await result.current.onRegisterClientFormSubmit(
+      await result.current.bag.onRegisterClientFormSubmit(
         withUserId({ name: 'Ana', instagram_user: '@ana', email: 'ana@example.com' }),
       )
-      await result.current.onCreateProductFormSubmit(
+      await result.current.bag.onCreateProductFormSubmit(
         withUserId({ description: 'Blusa', price: 30, cost: 10, stock_type: 'single' as const }),
       )
-      await result.current.handleCreateBag('client-1')
-      await result.current.insertSalesFormSubmit(
+      await result.current.bag.handleCreateBag('client-1')
+      await result.current.bag.insertSalesFormSubmit(
         withUserId({ client_id: 'client-1', product_id: ['product-1'], bag_id: 'bag-1' }),
+      )
+      await result.current.bag.fetchAllBags(withUserId({ is_delivered: true }))
+      await result.current.bag.updateDeliveredBag('bag-1')
+      await result.current.auth.signUp(
+        withUserId({ name: 'Loja', email: 'loja@example.com', password: 'senha-secreta' }),
       )
     })
 
@@ -102,9 +117,17 @@ describe('bagProvider', () => {
       '/products',
       '/bags',
       '/sales',
+      '/users',
     ])
-    for (const request of mock.history.post) {
-      expect(JSON.parse(request.data)).not.toHaveProperty('user_id')
+    expect(mock.history.patch.map((request) => request.url)).toEqual(['/bags/bag-1'])
+    expect(mock.history.get.some((request) => request.params?.is_delivered === true)).toBe(true)
+
+    const requests = [...mock.history.get, ...mock.history.post, ...mock.history.patch]
+    for (const request of requests) {
+      expect(request.url).not.toContain('user_id')
+      expect(request.params ?? {}).not.toHaveProperty('user_id')
+      expect(request.data ? JSON.parse(request.data) : {}).not.toHaveProperty('user_id')
     }
+    localStorage.clear()
   })
 })

@@ -135,8 +135,9 @@ export function BagProvider({ children }: BagProviderProps) {
     setIsLoading(true)
 
     try {
+        // só o filtro conhecido vai na query; o tenant vem do token
         const response = await api.get('/bags', {
-          params: params
+          params: { is_delivered: params?.is_delivered }
         })
         setBags(response.data)
     } catch (error) {
