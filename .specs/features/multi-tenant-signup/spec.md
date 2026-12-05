@@ -156,47 +156,47 @@ O backend passou a ser multi-tenant (`main` de `projeto-brecho`, AD-004 de lá):
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| SIGN-01 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-02 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-03 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-04 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-05 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-06 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-07 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-08 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-09 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-10 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-11 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-12 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-13 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-14 | P1: Criar a própria loja | Tasks | Implementing |
-| SIGN-15 | P1: Criar a própria loja | Tasks | Implementing |
-| BAG-01 | P1: Cadastrar sacolinha | Tasks | Implementing |
-| BAG-02 | P1: Cadastrar sacolinha | Tasks | Implementing |
-| BAG-03 | P1: Cadastrar sacolinha | Tasks | Implementing |
-| BAG-04 | P1: Cadastrar sacolinha | Tasks | Implementing |
-| BAG-05 | P1: Cadastrar sacolinha | Tasks | Implementing |
-| BAG-06 | P1: Cadastrar sacolinha | Tasks | Implementing |
-| BAG-07 | P1: Cadastrar sacolinha | Tasks | Implementing |
-| BAG-08 | P1: Cadastrar sacolinha | Tasks | Implementing |
-| BAG-09 | P1: Cadastrar sacolinha | Tasks | Implementing |
-| BAG-10 | P1: Cadastrar sacolinha | Tasks | Implementing |
-| TEN-01 | P1: Sair e trocar de loja | Tasks | Implementing |
-| TEN-02 | P1: Sair e trocar de loja | Tasks | Implementing |
-| TEN-03 | P1: Sair e trocar de loja | Tasks | Implementing |
-| TEN-04 | P1: Sair e trocar de loja | Tasks | Implementing |
-| TEN-05 | P1: Sair e trocar de loja | Verify | Implementing |
-| ERR-01 | P1: Loja nova e erros visíveis | Tasks | Implementing |
-| ERR-02 | P1: Loja nova e erros visíveis | Tasks | Implementing |
-| ERR-03 | P1: Loja nova e erros visíveis | Tasks | Implementing |
-| ERR-04 | P1: Loja nova e erros visíveis | Tasks | Implementing |
-| ERR-05 | P1: Loja nova e erros visíveis | Tasks | Implementing |
-| ERR-06 | P1: Loja nova e erros visíveis | Tasks | Implementing |
-| ERR-07 | P1: Loja nova e erros visíveis | Tasks | Implementing |
-| ERR-08 | P1: Loja nova e erros visíveis | Tasks | Implementing |
-| ERR-09 | P1: Loja nova e erros visíveis | Tasks | Implementing |
-| ERR-10 | P1: Loja nova e erros visíveis | Verify | Implementing |
-| ERR-11 | P1: Loja nova e erros visíveis | Verify | Implementing |
+| SIGN-01 | P1: Criar a própria loja | Done | Verified |
+| SIGN-02 | P1: Criar a própria loja | Done | Verified |
+| SIGN-03 | P1: Criar a própria loja | Done | Verified |
+| SIGN-04 | P1: Criar a própria loja | Done | Verified |
+| SIGN-05 | P1: Criar a própria loja | Done | Verified |
+| SIGN-06 | P1: Criar a própria loja | Done | Verified |
+| SIGN-07 | P1: Criar a própria loja | Done | Verified |
+| SIGN-08 | P1: Criar a própria loja | Done | Verified |
+| SIGN-09 | P1: Criar a própria loja | Done | Verified |
+| SIGN-10 | P1: Criar a própria loja | Done | Verified |
+| SIGN-11 | P1: Criar a própria loja | Done | Verified |
+| SIGN-12 | P1: Criar a própria loja | Done | Verified |
+| SIGN-13 | P1: Criar a própria loja | Done | Verified |
+| SIGN-14 | P1: Criar a própria loja | Done | Verified |
+| SIGN-15 | P1: Criar a própria loja | Done | Verified |
+| BAG-01 | P1: Cadastrar sacolinha | Done | Verified |
+| BAG-02 | P1: Cadastrar sacolinha | Done | Verified |
+| BAG-03 | P1: Cadastrar sacolinha | Done | Verified |
+| BAG-04 | P1: Cadastrar sacolinha | Done | Verified |
+| BAG-05 | P1: Cadastrar sacolinha | Done | Verified |
+| BAG-06 | P1: Cadastrar sacolinha | Done | Verified |
+| BAG-07 | P1: Cadastrar sacolinha | Done | Verified |
+| BAG-08 | P1: Cadastrar sacolinha | Done | Verified |
+| BAG-09 | P1: Cadastrar sacolinha | Done | Verified |
+| BAG-10 | P1: Cadastrar sacolinha | Done | Verified |
+| TEN-01 | P1: Sair e trocar de loja | Done | Verified |
+| TEN-02 | P1: Sair e trocar de loja | Done | Verified |
+| TEN-03 | P1: Sair e trocar de loja | Done | Verified |
+| TEN-04 | P1: Sair e trocar de loja | Done | Verified |
+| TEN-05 | P1: Sair e trocar de loja | Done | Verified |
+| ERR-01 | P1: Loja nova e erros visíveis | Done | Verified |
+| ERR-02 | P1: Loja nova e erros visíveis | Done | Verified |
+| ERR-03 | P1: Loja nova e erros visíveis | Done | Verified |
+| ERR-04 | P1: Loja nova e erros visíveis | Done | Verified |
+| ERR-05 | P1: Loja nova e erros visíveis | Done | Verified |
+| ERR-06 | P1: Loja nova e erros visíveis | Done | Verified |
+| ERR-07 | P1: Loja nova e erros visíveis | Done | Verified |
+| ERR-08 | P1: Loja nova e erros visíveis | Done | Verified |
+| ERR-09 | P1: Loja nova e erros visíveis | Done | Verified |
+| ERR-10 | P1: Loja nova e erros visíveis | Done | Verified |
+| ERR-11 | P1: Loja nova e erros visíveis | Done | Verified |
 
 **Coverage:** 41 total, 41 mapped to checks, 0 unmapped
 

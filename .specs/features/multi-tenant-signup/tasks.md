@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: inline - sem `design.md`. Decisões técnicas: tradução de erros em `src/lib/apiErrors.ts` (`getApiErrorMessage`); cadastro e saída num domínio novo de sessão (`authContext` / `authProvider` / `useAuth`), fora do `BagProvider`; limpeza da loja anterior por `resetBagState()` exposto pelo `BagProvider`; tipos novos em `src/types/`.
-**Status**: Approved
+**Status**: Done
 **Approved**: 2026-12-05 - user: "pode executar"
 **Build**: `npm run build; npm run lint`
 **Run unit**: `npx vitest run --reporter=verbose`
