@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import MockAdapter from 'axios-mock-adapter'
@@ -53,6 +53,7 @@ describe('NewBag', () => {
   })
 
   afterEach(() => {
+    vi.useRealTimers()
     mock.restore()
     vi.restoreAllMocks()
     localStorage.clear()
@@ -109,6 +110,7 @@ describe('NewBag', () => {
   })
 
   it('shows the success modal and clears the client after creating the bag', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
     mock.onGet('/clients').reply(200, clients)
     mock.onPost('/bags').reply(201)
     renderNewBag()
@@ -121,6 +123,14 @@ describe('NewBag', () => {
     expect(screen.queryByText('@ana.brecho')).not.toBeInTheDocument()
     expect(screen.getByText('Selecione ou pesquise o cliente')).toBeInTheDocument()
     expect(screen.getByTestId('refresh')).toHaveTextContent('true')
+
+    // o modal fica 3000 ms na tela (folga de 100 ms para o tempo real que o relógio falso acompanha)
+    await act(() => vi.advanceTimersByTimeAsync(2900))
+    expect(screen.getByText('Sacolinha cadastrada com sucesso!')).toBeInTheDocument()
+    await act(() => vi.advanceTimersByTimeAsync(200))
+    expect(screen.queryByText('Sacolinha cadastrada com sucesso!')).not.toBeInTheDocument()
+
+    vi.useRealTimers()
   })
 
   it('shows the active bag message without the success modal on 409', async () => {

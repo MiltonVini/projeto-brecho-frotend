@@ -1,10 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { MemoryRouter } from 'react-router-dom'
 import MockAdapter from 'axios-mock-adapter'
 import { api } from './lib/axios'
 import { Auth } from './Auth'
+import { AppRoutesTable } from './Routes'
 import { BagProvider } from './providers/bagProvider'
 
 const navigate = vi.fn()
@@ -79,19 +80,19 @@ describe('Auth', () => {
   })
 
   it('opens the sign up screen from the create account link', async () => {
+    // tabela de rotas real e sem token: /signup não pode exigir autenticação
+    expect(localStorage.getItem('authToken')).toBeNull()
     render(
       <MemoryRouter initialEntries={['/']}>
-        <Routes>
-          <Route path="/" element={<Auth />} />
-          <Route path="/signup" element={<p>tela de cadastro</p>} />
-        </Routes>
+        <AppRoutesTable />
       </MemoryRouter>,
       { wrapper: BagProvider },
     )
 
     await userEvent.setup().click(screen.getByRole('link', { name: 'Criar conta' }))
 
-    expect(screen.getByText('tela de cadastro')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Criar conta' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Confirmar senha')).toBeInTheDocument()
   })
 
   it('shows the account created notice with the email filled in after sign up', () => {
