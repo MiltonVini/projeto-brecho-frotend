@@ -80,7 +80,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ## Task Breakdown
 
-### T1: Tradução das mensagens de erro da API
+### T1: ✅ Tradução das mensagens de erro da API
 
 **What**: Função `getApiErrorMessage(error, fallback?)` que converte o `message` de uma resposta de erro do `api` no texto pt-BR da spec.
 **Where**: `src/lib/apiErrors.ts`
@@ -90,11 +90,11 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Mapa cobre: `Email already exists`, `Client already exists`, `Client already have a active bag, can not create a new one.`, `Client not found`, `Product not found`, `Bag not found`, `Can not associate a product that hasnt been sold with a bag.`, `Validation error.`
-- [ ] `message` fora do mapa, ou erro sem resposta, devolve o `fallback` recebido ou "Não foi possível concluir a operação. Tente novamente."
-- [ ] Spec `src/lib/apiErrors.test.ts` cobrindo cada mensagem do mapa (`it.each`), o `message` desconhecido e o erro sem resposta
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 22 tests pass (12 atuais + 8 do mapa + 2)
+- [x] Mapa cobre: `Email already exists`, `Client already exists`, `Client already have a active bag, can not create a new one.`, `Client not found`, `Product not found`, `Bag not found`, `Can not associate a product that hasnt been sold with a bag.`, `Validation error.`
+- [x] `message` fora do mapa, ou erro sem resposta, devolve o `fallback` recebido ou "Não foi possível concluir a operação. Tente novamente."
+- [x] Spec `src/lib/apiErrors.test.ts` cobrindo cada mensagem do mapa (`it.each`), o `message` desconhecido e o erro sem resposta
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 22 tests pass (12 atuais + 8 do mapa + 2)
 
 **Tests**: unit
 **Gate**: quick
