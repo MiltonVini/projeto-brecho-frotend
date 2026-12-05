@@ -154,7 +154,9 @@ export function BagProvider({ children }: BagProviderProps) {
 
       setBagDetails(response.data)
     } catch (error) {
-      console.error(error)
+      // não mantém o detalhe de outra sacolinha; a página exibe o erro
+      setBagDetails(null)
+      throw error
     }
   },[])
 

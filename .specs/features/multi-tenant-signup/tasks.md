@@ -300,7 +300,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ---
 
-### T10: Detalhe de sacolinha não encontrada
+### T10: ✅ Detalhe de sacolinha não encontrada
 
 **What**: `fecthBagDetails` passa a propagar o erro e `BagDetails` exibe "Sacolinha não encontrada." quando a API responde `404`.
 **Where**: `src/BagDetails.tsx` (modify, com o `throw` em `src/providers/bagProvider.tsx`)
@@ -310,10 +310,10 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] `404` em `GET /bags/:bag_id` mostra "Sacolinha não encontrada." no lugar do detalhe
-- [ ] Spec `src/BagDetails.test.tsx` criada
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 57 tests pass
+- [x] `404` em `GET /bags/:bag_id` mostra "Sacolinha não encontrada." no lugar do detalhe
+- [x] Spec `src/BagDetails.test.tsx` criada
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 57 tests pass
 
 **Tests**: unit
 **Gate**: quick

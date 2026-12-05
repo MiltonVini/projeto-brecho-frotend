@@ -1,12 +1,13 @@
 import { useParams } from "react-router-dom";
 import { Layout } from "./components/layout";
 import { UseBag } from "./hooks/bagHooks";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { differenceInCalendarDays, format } from "date-fns";
 import { Toast } from "./components/toast";
 import { useEmail } from "./hooks/emailHooks";
 import { Label } from "./components/label";
 import { TShirt } from "@phosphor-icons/react";
+import { getApiErrorMessage } from "./lib/apiErrors";
 
 export function BagDetails() {
     const { fecthBagDetails, bagDetails, fecthClientInfo, client, fecthSalesByBag, bagSales, updateDeliveredBag, showToast } = UseBag()
@@ -16,10 +17,22 @@ export function BagDetails() {
     const clientInstagramName = client ? client.instagram_name : '' 
     const message = emailMessage(clientInstagramName, trackingCode)
 
+    const [bagDetailsError, setBagDetailsError] = useState<string | null>(null)
+
     useEffect(() => {
-        if (id) {
-            fecthBagDetails(id)
+        if (!id) return
+
+        const loadBagDetails = async () => {
+            setBagDetailsError(null)
+
+            try {
+                await fecthBagDetails(id)
+            } catch (error) {
+                setBagDetailsError(getApiErrorMessage(error))
+            }
         }
+
+        loadBagDetails()
     }, [id, fecthBagDetails])
 
     useEffect(() => {
@@ -37,6 +50,10 @@ export function BagDetails() {
 
     return (
         <Layout>
+            {bagDetailsError && (
+                <p role="alert" className="text-red-500">{bagDetailsError}</p>
+            )}
+
             {bagDetails && (
                             <div>
                             <h3 className="text-2xl mb-2">{`Sacolinha ${client?.instagram_name}`}</h3>
