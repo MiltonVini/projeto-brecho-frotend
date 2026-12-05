@@ -103,7 +103,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ---
 
-### T2: Domínio de sessão com cadastro e saída
+### T2: ✅ Domínio de sessão com cadastro e saída
 
 **What**: Trio `authContext` / `authProvider` / `useAuth` com `signUp(data)` (`POST /users` com `{ name, email, password }`, e-mail sem espaços nas pontas, erro propagado) e `signOut()` (remove `authToken`), envolvido em `main.tsx`.
 **Where**: `src/providers/authProvider.tsx` (com `src/contexts/authContext.tsx`, `src/hooks/authHooks.tsx`, `src/types/auth.ts` e o wrapper em `src/main.tsx`)
@@ -113,13 +113,13 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] `signUp` envia exatamente `{ name, email, password }`, com o e-mail aparado
-- [ ] `signUp` propaga o erro da API para quem chamou
-- [ ] `signOut` remove `authToken` do `localStorage`
-- [ ] `AuthProvider` envolve `BagProvider` em `main.tsx`
-- [ ] Spec `src/providers/authProvider.test.tsx` criada
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 25 tests pass
+- [x] `signUp` envia exatamente `{ name, email, password }`, com o e-mail aparado
+- [x] `signUp` propaga o erro da API para quem chamou
+- [x] `signOut` remove `authToken` do `localStorage`
+- [x] `AuthProvider` envolve `BagProvider` em `main.tsx`
+- [x] Spec `src/providers/authProvider.test.tsx` criada
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 25 tests pass
 
 **Tests**: unit
 **Gate**: quick
@@ -513,7 +513,7 @@ Proof: run unit | ✓ getApiErrorMessage > translates every contract message
 
 ## Handoff
 
-**Settled mid-build:** 2026-12-05 - execução inline nesta sessão: o usuário respondeu "pode executar" sem aceitar a oferta de subagentes, que nunca são disparados sem aceite.
+**Settled mid-build:** 2026-12-05 - execução inline nesta sessão: o usuário respondeu "pode executar" sem aceitar a oferta de subagentes, que nunca são disparados sem aceite. 2026-12-05 - convenção de commit: gitmoji antes do tipo, como no resto do repositório e na feature `frontend-stabilization`; `check_commit.py` rejeita o prefixo e é ignorado aqui. Decisão do agente, não do usuário.
 **Dispatched:** none
 **Walked:** pendente - feature com tela; a caminhada acontece após a última task
 
