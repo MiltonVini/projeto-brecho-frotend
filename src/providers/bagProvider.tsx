@@ -273,6 +273,21 @@ export function BagProvider({ children }: BagProviderProps) {
     await fetchClientActiveBag(clientId)
 }
 
+  // limpa os dados da loja em memória ao sair, para a próxima conta não vê-los
+  const resetBagState = useCallback(() => {
+    setBags([])
+    setBagDetails(null)
+    setClient(null)
+    setProductsDetails(null)
+    setBagSales([])
+    setClients([])
+    setProducts([])
+    setClientActiveBag(null)
+    // mantém a referência quando já está vazio, para não disparar outro GET /bags sem token
+    setFilters((current) => (Object.keys(current).length ? {} : current))
+    setSearchTerm("")
+  }, [])
+
   useEffect(() => {
     fetchAllBags(filters)
   }, [filters, fetchAllBags])
@@ -310,7 +325,8 @@ export function BagProvider({ children }: BagProviderProps) {
                 showToast,
                 isLoading,
                 searchTerm,
-                setSearchTerm
+                setSearchTerm,
+                resetBagState
 
             }
         }>

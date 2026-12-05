@@ -179,7 +179,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ---
 
-### T5: Limpeza do estado da loja no `BagProvider`
+### T5: ✅ Limpeza do estado da loja no `BagProvider`
 
 **What**: Função `resetBagState()` no `BagProvider` que esvazia sacolinhas, detalhe, cliente, clientes, produtos, vendas, sacola ativa, filtros e busca.
 **Where**: `src/providers/bagProvider.tsx` (modify, e o tipo em `src/contexts/bagContext.tsx`)
@@ -189,11 +189,11 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] `resetBagState` exposto no contexto e zera todos os estados listados em TEN-02
-- [ ] Spec `src/providers/bagProvider.test.tsx` criada: estado populado → `resetBagState` → vazio
-- [ ] Mesma spec verifica que `POST /clients`, `POST /products`, `POST /bags` e `POST /sales` não levam `user_id` no corpo
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 42 tests pass
+- [x] `resetBagState` exposto no contexto e zera todos os estados listados em TEN-02
+- [x] Spec `src/providers/bagProvider.test.tsx` criada: estado populado → `resetBagState` → vazio
+- [x] Mesma spec verifica que `POST /clients`, `POST /products`, `POST /bags` e `POST /sales` não levam `user_id` no corpo
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 42 tests pass
 
 **Tests**: unit
 **Gate**: quick

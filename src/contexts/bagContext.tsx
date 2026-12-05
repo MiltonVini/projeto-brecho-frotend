@@ -125,6 +125,7 @@ interface BagContextType {
     isLoading: boolean
     searchTerm: string
     setSearchTerm: React.Dispatch<React.SetStateAction<string>>
+    resetBagState: () => void
 }
 
 export const BagContext = createContext({} as BagContextType)
