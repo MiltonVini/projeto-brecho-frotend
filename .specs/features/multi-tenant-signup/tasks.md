@@ -516,8 +516,8 @@ Proof: run unit | ✓ getApiErrorMessage > translates every contract message
 ## Handoff
 
 **Settled mid-build:** 2026-12-05 - execução inline nesta sessão: o usuário respondeu "pode executar" sem aceitar a oferta de subagentes, que nunca são disparados sem aceite. 2026-12-05 - convenção de commit: gitmoji antes do tipo, como no resto do repositório e na feature `frontend-stabilization`; `check_commit.py` rejeita o prefixo e é ignorado aqui. Decisão do agente, não do usuário.
-**Dispatched:** none
-**Walked:** pendente - feature com tela; a caminhada acontece após a última task
+**Dispatched:** Verifier (round 1) at `ba58336`, diff `07158b9..ba58336`
+**Walked:** pendente - não há navegador que o agente consiga controlar nesta sessão; o roteiro de caminhada foi entregue ao usuário
 
 ---
 
