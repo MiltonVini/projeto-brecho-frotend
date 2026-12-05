@@ -155,7 +155,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ---
 
-### T4: Login leva ao cadastro e recebe quem acabou de se cadastrar
+### T4: ✅ Login leva ao cadastro e recebe quem acabou de se cadastrar
 
 **What**: Link "Criar conta" para `/signup` na tela de login, e aviso "Conta criada. Entre com seu e-mail e senha." com o e-mail preenchido quando o `state` traz `signedUpEmail`.
 **Where**: `src/Auth.tsx` (modify)
@@ -165,12 +165,12 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Link "Criar conta" leva à tela de cadastro
-- [ ] Com `signedUpEmail` no `state`: aviso exibido e campo "Email" preenchido
-- [ ] Sem `state`: nenhum aviso
-- [ ] `src/Auth.test.tsx` estendido; testes existentes seguem passando
-- [ ] Gate check passes: `npm run build && npm run lint && npx vitest run`
-- [ ] Test count: 40 tests pass
+- [x] Link "Criar conta" leva à tela de cadastro
+- [x] Com `signedUpEmail` no `state`: aviso exibido e campo "Email" preenchido
+- [x] Sem `state`: nenhum aviso
+- [x] `src/Auth.test.tsx` estendido; testes existentes seguem passando
+- [x] Gate check passes: `npm run build && npm run lint && npx vitest run`
+- [x] Test count: 40 tests pass
 
 **Tests**: unit
 **Gate**: build

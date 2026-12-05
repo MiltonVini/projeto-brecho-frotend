@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import MockAdapter from 'axios-mock-adapter'
 import { api } from './lib/axios'
 import { Auth } from './Auth'
@@ -74,5 +74,44 @@ describe('Auth', () => {
       'Invalid Credentials Error',
     )
     expect(navigate).not.toHaveBeenCalled()
+  })
+
+  it('opens the sign up screen from the create account link', async () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<Auth />} />
+          <Route path="/signup" element={<p>tela de cadastro</p>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    await userEvent.setup().click(screen.getByRole('link', { name: 'Criar conta' }))
+
+    expect(screen.getByText('tela de cadastro')).toBeInTheDocument()
+  })
+
+  it('shows the account created notice with the email filled in after sign up', () => {
+    render(
+      <MemoryRouter
+        initialEntries={[{ pathname: '/', state: { signedUpEmail: 'giovanna@example.com' } }]}
+      >
+        <Auth />
+      </MemoryRouter>,
+    )
+
+    expect(
+      screen.getByText('Conta criada. Entre com seu e-mail e senha.'),
+    ).toBeInTheDocument()
+    expect(screen.getByLabelText('Email')).toHaveValue('giovanna@example.com')
+  })
+
+  it('does not show the account created notice when the login is opened directly', () => {
+    renderAuth()
+
+    expect(
+      screen.queryByText('Conta criada. Entre com seu e-mail e senha.'),
+    ).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Email')).toHaveValue('')
   })
 })
