@@ -24,6 +24,17 @@ describe('AppRoutes', () => {
     },
   )
 
+  it('shows the login screen at the new bag route without a token', () => {
+    render(
+      <MemoryRouter initialEntries={['/bags/new']}>
+        <AppRoutesTable />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('heading', { name: 'Unusal Shop' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Cadastrar Sacolinha' })).not.toBeInTheDocument()
+  })
+
   it('renders the guarded content when a token is stored', () => {
     localStorage.setItem('authToken', 'um-token-qualquer')
 

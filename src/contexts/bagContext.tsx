@@ -97,7 +97,7 @@ interface BagContextType {
     bags: BagsProps[] | null
     setFilters: React.Dispatch<React.SetStateAction<GetBagsParams>>
     filters: GetBagsParams,
-    fecthBagDetails: (bagId: string) => void
+    fecthBagDetails: (bagId: string) => Promise<void>
     bagDetails: BagsDetailsProps | null
     fecthClientInfo: (id: string) => void
     client: ClientProps | null
@@ -125,6 +125,7 @@ interface BagContextType {
     isLoading: boolean
     searchTerm: string
     setSearchTerm: React.Dispatch<React.SetStateAction<string>>
+    resetBagState: () => void
 }
 
 export const BagContext = createContext({} as BagContextType)

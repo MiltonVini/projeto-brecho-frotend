@@ -5,6 +5,8 @@ import { MemoryRouter } from 'react-router-dom'
 import MockAdapter from 'axios-mock-adapter'
 import { api } from './lib/axios'
 import { Auth } from './Auth'
+import { AppRoutesTable } from './Routes'
+import { BagProvider } from './providers/bagProvider'
 
 const navigate = vi.fn()
 
@@ -21,6 +23,7 @@ function renderAuth() {
     <MemoryRouter>
       <Auth />
     </MemoryRouter>,
+    { wrapper: BagProvider },
   )
 }
 
@@ -71,8 +74,49 @@ describe('Auth', () => {
     await fillAndSubmit()
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Invalid Credentials Error',
+      'Email ou senha inválidos.',
     )
     expect(navigate).not.toHaveBeenCalled()
+  })
+
+  it('opens the sign up screen from the create account link', async () => {
+    // tabela de rotas real e sem token: /signup não pode exigir autenticação
+    expect(localStorage.getItem('authToken')).toBeNull()
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppRoutesTable />
+      </MemoryRouter>,
+      { wrapper: BagProvider },
+    )
+
+    await userEvent.setup().click(screen.getByRole('link', { name: 'Criar conta' }))
+
+    expect(screen.getByRole('heading', { name: 'Criar conta' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Confirmar senha')).toBeInTheDocument()
+  })
+
+  it('shows the account created notice with the email filled in after sign up', () => {
+    render(
+      <MemoryRouter
+        initialEntries={[{ pathname: '/', state: { signedUpEmail: 'giovanna@example.com' } }]}
+      >
+        <Auth />
+      </MemoryRouter>,
+      { wrapper: BagProvider },
+    )
+
+    expect(
+      screen.getByText('Conta criada. Entre com seu e-mail e senha.'),
+    ).toBeInTheDocument()
+    expect(screen.getByLabelText('Email')).toHaveValue('giovanna@example.com')
+  })
+
+  it('does not show the account created notice when the login is opened directly', () => {
+    renderAuth()
+
+    expect(
+      screen.queryByText('Conta criada. Entre com seu e-mail e senha.'),
+    ).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Email')).toHaveValue('')
   })
 })

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 import { SelectInput } from "./components/selectInput"
 import { ProductCatalog } from "./components/productCatalog"
 import { Modal } from "./components/modal"
+import { getApiErrorMessage } from "./lib/apiErrors"
 
 interface IInsertSalesFormInput {
     client_id: string
@@ -14,6 +15,7 @@ interface IInsertSalesFormInput {
 
 export function Sales() {
     const [showModal, setShowModal] = useState(false)
+    const [salesError, setSalesError] = useState<string | null>(null)
     const { handleSubmit, register, control, watch, setValue, reset } = useForm<IInsertSalesFormInput>()
     const { fetchAllClients, clients, fetchAllProducts, fetchClientActiveBag, clientActiveBag, insertSalesFormSubmit, handleCreateBag } = UseBag()
     const selectedClientId = watch("client_id")
@@ -24,16 +26,28 @@ export function Sales() {
       }))
 
     const handleInsertSales = async (data: IInsertSalesFormInput) => {
+        setSalesError(null)
+
         try {
             await insertSalesFormSubmit(data)
             setShowModal(true)
         } catch (error) {
-            console.error(error)
+            setSalesError(getApiErrorMessage(error))
         } finally {
             setTimeout(() => {
                 setShowModal(false)
                 reset()
             }, 3000)
+        }
+    }
+
+    const handleCreateClientBag = async (clientId: string) => {
+        setSalesError(null)
+
+        try {
+            await handleCreateBag(clientId)
+        } catch (error) {
+            setSalesError(getApiErrorMessage(error))
         }
     }
 
@@ -43,6 +57,9 @@ export function Sales() {
     }, [fetchAllClients, fetchAllProducts])
 
     useEffect(() => {
+        // o erro era do cliente anterior
+        setSalesError(null)
+
         if (selectedClientId) {
             setValue("bag_id", "")
 
@@ -64,12 +81,13 @@ export function Sales() {
 
                 <div className="bg-white p-6 rounded-xl shadow-sm">
                     <form onSubmit={handleSubmit(handleInsertSales)}>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label htmlFor="client_id" className="block text-sm font-medium text-gray-700 mb-1">
                             Cliente
                         </label>
 
                         <SelectInput 
                             name="client_id"
+                            inputId="client_id"
                             control={control}
                             options={clientOptions}
                             placeholder="Selecione ou pesquise o cliente"
@@ -120,7 +138,7 @@ export function Sales() {
                                             <button
                                                 type="button"
                                                 className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors"
-                                                onClick={() => handleCreateBag(selectedClientId)}
+                                                onClick={() => handleCreateClientBag(selectedClientId)}
                                             >
                                                 Criar Sacolinha
                                             </button>
@@ -131,6 +149,10 @@ export function Sales() {
                             )
                         }
 
+
+                        {salesError && (
+                            <p role="alert" className="m-2 text-red-500 text-sm">{salesError}</p>
+                        )}
 
                         <button 
                             type="submit"

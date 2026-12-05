@@ -1,8 +1,9 @@
 import { useForm } from "react-hook-form";
 import { useState } from "react";
-import axios from "axios";
 import { api } from "./lib/axios";
-import { useNavigate } from "react-router-dom";
+import { getApiErrorMessage } from "./lib/apiErrors";
+import { UseBag } from "./hooks/bagHooks";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 type LoginFormData = {
   email: string;
@@ -10,13 +11,17 @@ type LoginFormData = {
 };
 
 export function Auth() {
+  const location = useLocation()
+  const signedUpEmail: string | undefined = location.state?.signedUpEmail
+
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<LoginFormData>()
+  } = useForm<LoginFormData>({ defaultValues: { email: signedUpEmail ?? "" } })
 
   const navigate = useNavigate()
+  const { setShouldRefreshBags } = UseBag()
   const [authError, setAuthError] = useState<string | null>(null)
 
   const onSubmit = async (data: LoginFormData) => {
@@ -33,13 +38,11 @@ export function Auth() {
         }
 
         localStorage.setItem('authToken', authToken)
+        // a lista é carregada com o token da conta que acabou de entrar
+        setShouldRefreshBags(true)
         navigate('/bags')
     } catch (error) {
-        const message = axios.isAxiosError(error)
-            ? error.response?.data?.message
-            : undefined
-
-        setAuthError(message ?? "Email ou senha invalidos.")
+        setAuthError(getApiErrorMessage(error, "Email ou senha inválidos."))
     }
   }
 
@@ -47,6 +50,12 @@ export function Auth() {
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
         <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Unusal Shop</h2>
+
+        {signedUpEmail && (
+          <p className="bg-[#DFF3E7] text-green-800 border border-[#84D19B] rounded-sm p-2 text-sm mb-5">
+            Conta criada. Entre com seu e-mail e senha.
+          </p>
+        )}
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div>
@@ -92,6 +101,10 @@ export function Auth() {
             Entrar
           </button>
         </form>
+
+        <p className="text-sm text-center mt-6">
+          <Link to="/signup" className="text-[#054AA4]">Criar conta</Link>
+        </p>
       </div>
     </div>
   )
