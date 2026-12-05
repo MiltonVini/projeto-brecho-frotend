@@ -344,7 +344,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ---
 
-### T12: Erros de sacolinha e venda na tela de vendas
+### T12: ✅ Erros de sacolinha e venda na tela de vendas
 
 **What**: `Sales` exibe o erro traduzido quando a criação de sacolinha ou o registro de venda falha, sem `Modal` de sucesso.
 **Where**: `src/Sales.tsx` (modify)
@@ -354,13 +354,13 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] `409` em `POST /bags` mostra "Este cliente já tem uma sacolinha ativa."
-- [ ] `404` "Client not found" em `POST /bags` ou `POST /sales` mostra "Cliente não encontrado."
-- [ ] `404` "Product not found" e "Bag not found" em `POST /sales` mostram seus textos
-- [ ] Nenhum desses casos abre o `Modal`
-- [ ] Spec `src/Sales.test.tsx` criada
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 63 tests pass
+- [x] `409` em `POST /bags` mostra "Este cliente já tem uma sacolinha ativa."
+- [x] `404` "Client not found" em `POST /bags` ou `POST /sales` mostra "Cliente não encontrado."
+- [x] `404` "Product not found" e "Bag not found" em `POST /sales` mostram seus textos
+- [x] Nenhum desses casos abre o `Modal`
+- [x] Spec `src/Sales.test.tsx` criada
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 63 tests pass
 
 **Tests**: unit
 **Gate**: quick
