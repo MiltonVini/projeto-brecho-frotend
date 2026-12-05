@@ -3,6 +3,7 @@ import { Layout } from "./components/layout";
 import { UseBag } from "./hooks/bagHooks";
 import { useState } from "react";
 import { Modal } from "./components/modal";
+import { getApiErrorMessage } from "./lib/apiErrors";
 
 interface IClientFormInput {
     name: string
@@ -12,17 +13,20 @@ interface IClientFormInput {
 
 export function Clients() {
     const [showModal, setShowModal] = useState(false)
+    const [registerClientError, setRegisterClientError] = useState<string | null>(null)
     const { handleSubmit, register, reset } = useForm<IClientFormInput>()
     const { onRegisterClientFormSubmit } = UseBag()
 
     const handleRegisterClient = async (data: IClientFormInput) => {
+
+      setRegisterClientError(null)
 
       try {
         await onRegisterClientFormSubmit(data)
         setShowModal(true)
         reset()
       } catch (error) {
-        console.error(error)
+        setRegisterClientError(getApiErrorMessage(error))
       } finally {
         setTimeout(() => {
           setShowModal(false)
@@ -74,6 +78,10 @@ export function Clients() {
                   />
                 </div>
       
+                {registerClientError && (
+                  <p role="alert" className="text-red-500 text-sm">{registerClientError}</p>
+                )}
+
                 <button
                   type="submit"
                   className="bg-[#CFECF4] text-dark px-4 py-2 rounded-sm hover:bg-[#B0CDEE] transition-colors"

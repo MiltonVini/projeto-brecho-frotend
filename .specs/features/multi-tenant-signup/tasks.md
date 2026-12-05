@@ -322,7 +322,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ---
 
-### T11: Erro de cliente duplicado no cadastro de cliente
+### T11: ✅ Erro de cliente duplicado no cadastro de cliente
 
 **What**: `Clients` exibe o erro traduzido em vez do modal quando `POST /clients` falha.
 **Where**: `src/Clients.tsx` (modify)
@@ -332,10 +332,10 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] `409` "Client already exists" mostra "Já existe um cliente com este e-mail na sua loja." e não abre o `Modal`
-- [ ] Spec `src/Clients.test.tsx` criada
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 58 tests pass
+- [x] `409` "Client already exists" mostra "Já existe um cliente com este e-mail na sua loja." e não abre o `Modal`
+- [x] Spec `src/Clients.test.tsx` criada
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 58 tests pass
 
 **Tests**: unit
 **Gate**: quick
