@@ -47,7 +47,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                     </Link>
                 </li>
                 <li>
-                    <Link to="" className={styles.linkItem} onClick={onClose}>
+                    <Link to="/bags/new" className={styles.linkItem} onClick={onClose}>
                         <ShoppingCart  size={22} /> Cadastrar Sacolinha
                     </Link>
                 </li>

@@ -35,6 +35,7 @@ function renderApp() {
           <Routes>
             <Route path="/" element={<Auth />} />
             <Route path="/bags" element={<App />} />
+            <Route path="/bags/new" element={<p>tela de cadastro de sacolinha</p>} />
           </Routes>
         </MemoryRouter>
       </BagProvider>
@@ -88,4 +89,13 @@ describe('Sidebar', () => {
     ).toBeInTheDocument()
     expect(screen.queryByText('@cliente_da_loja_a')).not.toBeInTheDocument()
   }, 15000)
+
+  it('opens the new bag screen from the register bag item', async () => {
+    localStorage.setItem('authToken', 'token-loja-a')
+    renderApp()
+
+    await userEvent.setup().click(screen.getByRole('link', { name: 'Cadastrar Sacolinha' }))
+
+    expect(screen.getByText('tela de cadastro de sacolinha')).toBeInTheDocument()
+  })
 })

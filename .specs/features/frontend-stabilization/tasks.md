@@ -389,9 +389,9 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] "Cadastrar Sacolinha" passa a navegar para `/sales`, no lugar de `to=""`
+- [x] "Cadastrar Sacolinha" passa a navegar para `/bags/new`, no lugar de `to=""` (AD-002; entregue pela T8 de `multi-tenant-signup`)
 - [ ] Itens para `/products/list` e `/clients/list` acrescentados
-- [ ] Spec `src/components/sidebar.test.tsx` criada cobrindo FSTAB-23
+- [ ] Spec `src/components/sidebar.test.tsx` cobrindo FSTAB-23 (o arquivo já existe, criado pela T6 de `multi-tenant-signup`)
 - [ ] Gate check passes: `npm run build && npm run lint && npx vitest run`
 - [ ] Test count: 23 tests pass (no silent deletions)
 
@@ -474,8 +474,8 @@ Proof: run unit | ✓ BagDetails > opens the product catalog from the add sale c
 **C22** - Confirmar registra a venda na sacola corrente (FSTAB-22, AC 1)
 Proof: run unit | ✓ BagDetails > sends the sale for the current bag
 
-**C23** - "Cadastrar Sacolinha" navega para a tela de vendas (FSTAB-23, AC 1)
-Proof: run unit | ✓ Sidebar > navigates to the sales screen from the create bag link
+**C23** - "Cadastrar Sacolinha" navega para a tela de cadastro de sacolinha em `/bags/new` (FSTAB-23, AC 1)
+Proof: run unit | ✓ Sidebar > opens the new bag screen from the register bag item
 
 ---
 

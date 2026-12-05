@@ -36,7 +36,7 @@ A interface tem três problemas abertos. Credenciais de login são escritas no c
 | Busca de produtos | `GET /products?search=` com debounce de 400 ms | Filtragem é regra e no navegador não tem teste por trás | y |
 | Cadastro de produto | Coleta quantidade quando o tipo é `multiple` | Sem isso o produto nasce com estoque 0 e não vende | y |
 | Ferramenta de teste | Vitest com Testing Library e jsdom | Alinha com o Vitest já usado no backend | n |
-| Destino de "Cadastrar Sacolinha" | Tela de vendas, onde a criação de sacola já existe | `handleCreateBag` já está implementado ali | n |
+| Destino de "Cadastrar Sacolinha" | Tela dedicada `/bags/new` (AD-002, feature `multi-tenant-signup`) | Substitui o destino anterior, a tela de vendas — user: "As duas" | y |
 | Mensagem de erro exibida | A mensagem do campo `message` da resposta | Contrato do backend após `backend-stabilization` | n |
 
 **Open questions:** none - all resolved or logged above.
@@ -127,7 +127,7 @@ A interface tem três problemas abertos. Credenciais de login são escritas no c
 
 1. **FSTAB-21** — WHEN a pessoa aciona "Adicionar Venda" no detalhe da sacola THEN o sistema SHALL exibir o catálogo de produtos para seleção.
 2. **FSTAB-22** — WHEN a venda é confirmada no detalhe da sacola THEN o sistema SHALL enviar `POST /sales` com a sacola e o cliente correntes.
-3. **FSTAB-23** — WHEN a pessoa aciona "Cadastrar Sacolinha" na barra lateral THEN o sistema SHALL navegar para a tela de vendas.
+3. **FSTAB-23** — WHEN a pessoa aciona "Cadastrar Sacolinha" na barra lateral THEN o sistema SHALL navegar para a tela de cadastro de sacolinha em `/bags/new` (AD-002; entregue por BAG-01 de `multi-tenant-signup`).
 
 **Independent Test**: Abrir uma sacola, acionar "Adicionar Venda", escolher uma peça e confirmar; conferir que o item aparece na sacola.
 

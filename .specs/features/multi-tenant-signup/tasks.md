@@ -255,7 +255,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ---
 
-### T8: "Cadastrar Sacolinha" da sidebar leva à tela nova
+### T8: ✅ "Cadastrar Sacolinha" da sidebar leva à tela nova
 
 **What**: O item "Cadastrar Sacolinha" passa de `to=""` para `/bags/new`; a T13 de `frontend-stabilization` é atualizada para o mesmo destino (AD-002).
 **Where**: `src/components/sidebar.tsx` (modify)
@@ -265,10 +265,10 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Acionar "Cadastrar Sacolinha" exibe a tela de `/bags/new`
-- [ ] `.specs/features/frontend-stabilization/tasks.md` T13 e `spec.md` FSTAB-23 citam `/bags/new` e AD-002
-- [ ] Gate check passes: `npm run build && npm run lint && npx vitest run`
-- [ ] Test count: 54 tests pass
+- [x] Acionar "Cadastrar Sacolinha" exibe a tela de `/bags/new`
+- [x] `.specs/features/frontend-stabilization/tasks.md` T13 e `spec.md` FSTAB-23 citam `/bags/new` e AD-002
+- [x] Gate check passes: `npm run build && npm run lint && npx vitest run`
+- [x] Test count: 54 tests pass
 
 **Tests**: unit
 **Gate**: build
