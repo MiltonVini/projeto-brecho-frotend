@@ -1,6 +1,8 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import styles from './styles/sidebar.module.css'
-import { Bag, Tag, User, ShoppingCart, TShirt, X } from '@phosphor-icons/react'
+import { Bag, Tag, User, ShoppingCart, TShirt, X, SignOut } from '@phosphor-icons/react'
+import { useAuth } from '../hooks/authHooks'
+import { UseBag } from '../hooks/bagHooks'
 
 interface SidebarProps {
     isOpen: boolean
@@ -8,6 +10,17 @@ interface SidebarProps {
 }
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
+    const { signOut } = useAuth()
+    const { resetBagState } = UseBag()
+    const navigate = useNavigate()
+
+    const handleSignOut = () => {
+        signOut()
+        resetBagState()
+        onClose()
+        navigate('/')
+    }
+
     return (
         <aside id="sidebar" className={`${styles.sidebar} ${isOpen ? styles.open : ''}`}>
             <div className="flex items-center justify-between">
@@ -47,6 +60,15 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                     <Link to="/clients" className={styles.linkItem} onClick={onClose}>
                         <User size={22} /> Cadastrar Cliente
                     </Link>
+                </li>
+                <li>
+                    <button
+                        type="button"
+                        onClick={handleSignOut}
+                        className="flex w-full items-center gap-2 p-[10px] text-base text-left rounded-md cursor-pointer hover:bg-gray-100"
+                    >
+                        <SignOut size={22} /> Sair
+                    </button>
                 </li>
             </ul>
         </aside>

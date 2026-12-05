@@ -202,7 +202,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ---
 
-### T6: Botão "Sair" na sidebar
+### T6: ✅ Botão "Sair" na sidebar
 
 **What**: Item "Sair" (ícone `SignOut`, 22) na sidebar que chama `signOut()`, `resetBagState()` e navega para `/`.
 **Where**: `src/components/sidebar.tsx` (modify)
@@ -212,11 +212,12 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] "Sair" remove o token e leva para `/`
-- [ ] Depois de "Sair" e de entrar com outra conta, `/bags` mostra só as sacolinhas da nova conta
-- [ ] Spec `src/components/sidebar.test.tsx` criada
-- [ ] Gate check passes: `npm run build && npm run lint && npx vitest run`
-- [ ] Test count: 44 tests pass
+- [x] "Sair" remove o token e leva para `/`
+- [x] Depois de "Sair" e de entrar com outra conta, `/bags` mostra só as sacolinhas da nova conta
+- [x] Spec `src/components/sidebar.test.tsx` criada
+- [x] Gate check passes: `npm run build && npm run lint && npx vitest run`
+- [x] Test count: 44 tests pass
+- [x] Desvio: `Auth.tsx` passa a chamar `setShouldRefreshBags(true)` após o login, e `Auth.test.tsx` monta a tela dentro do `BagProvider`. Sem isso, a lista nunca recarrega para a conta que entra: o `BagProvider` só busca `/bags` ao montar, antes do login, e o React Router 7 troca a rota numa transition, então um pedido de recarga feito no "Sair" é consumido sem token pela tela que ainda está saindo
 
 **Tests**: unit
 **Gate**: build

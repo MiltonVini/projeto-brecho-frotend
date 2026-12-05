@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import MockAdapter from 'axios-mock-adapter'
 import { api } from './lib/axios'
 import { Auth } from './Auth'
+import { BagProvider } from './providers/bagProvider'
 
 const navigate = vi.fn()
 
@@ -21,6 +22,7 @@ function renderAuth() {
     <MemoryRouter>
       <Auth />
     </MemoryRouter>,
+    { wrapper: BagProvider },
   )
 }
 
@@ -84,6 +86,7 @@ describe('Auth', () => {
           <Route path="/signup" element={<p>tela de cadastro</p>} />
         </Routes>
       </MemoryRouter>,
+      { wrapper: BagProvider },
     )
 
     await userEvent.setup().click(screen.getByRole('link', { name: 'Criar conta' }))
@@ -98,6 +101,7 @@ describe('Auth', () => {
       >
         <Auth />
       </MemoryRouter>,
+      { wrapper: BagProvider },
     )
 
     expect(

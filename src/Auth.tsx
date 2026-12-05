@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { useState } from "react";
 import axios from "axios";
 import { api } from "./lib/axios";
+import { UseBag } from "./hooks/bagHooks";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 type LoginFormData = {
@@ -20,6 +21,7 @@ export function Auth() {
   } = useForm<LoginFormData>({ defaultValues: { email: signedUpEmail ?? "" } })
 
   const navigate = useNavigate()
+  const { setShouldRefreshBags } = UseBag()
   const [authError, setAuthError] = useState<string | null>(null)
 
   const onSubmit = async (data: LoginFormData) => {
@@ -36,6 +38,8 @@ export function Auth() {
         }
 
         localStorage.setItem('authToken', authToken)
+        // a lista é carregada com o token da conta que acabou de entrar
+        setShouldRefreshBags(true)
         navigate('/bags')
     } catch (error) {
         const message = axios.isAxiosError(error)
