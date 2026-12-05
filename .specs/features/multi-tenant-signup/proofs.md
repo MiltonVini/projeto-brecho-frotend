@@ -1,9 +1,9 @@
 # multi-tenant-signup proofs
 
-**HEAD**: f738b8c
+**HEAD**: 7f595fc
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 40 pass, 0 fail
+**Result**: 43 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -33,7 +33,7 @@
 | C24 | `run unit / ✓ NewBag > shows the client not found message without the success modal on 404` | pass |
 | C25 | `run unit / ✓ NewBag > disables the register button while submitting` | pass |
 | C26 | `run unit / ✓ Sidebar > removes the token and opens the login screen on sign out` | pass |
-| C27 | `run unit / ✓ bagProvider > clears every piece of store data on reset` | pass |
+| C27 | `run unit / ✓ Sidebar > clears every piece of store data when signing out` | pass |
 | C28 | `run unit / ✓ Sidebar > shows only the next account bags after signing out` | pass |
 | C29 | `run unit / ✓ bagProvider > never sends user_id in a request body` | pass |
 | C30 | `run unit / ✓ Bags > shows the empty list message when the store has no bags` | pass |
@@ -45,6 +45,9 @@
 | C36 | `run unit / ✓ Products > shows the translated error without the success modal when creating fails` | pass |
 | C37 | `run unit / ✓ getApiErrorMessage > falls back to the generic message for an unknown message` | pass |
 | C38 | `run unit / ✓ getApiErrorMessage > translates every contract message` | pass |
+| C39 | `run unit / ✓ Bags > does not show the empty list message when loading the bags fails` | pass |
+| C40 | `run unit / ✓ Sales > clears the previous error when another client is selected` | pass |
+| C41 | `run unit / ✓ Sidebar > ignores a bag list that arrives after signing out` | pass |
 | Build | `npm run build` | pass |
 | Build | `npm run lint` | pass |
 
