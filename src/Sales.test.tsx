@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import MockAdapter from 'axios-mock-adapter'
@@ -106,4 +106,26 @@ describe('Sales', () => {
       expect(screen.queryByText('Venda inserida com sucesso!')).not.toBeInTheDocument()
     },
   )
+
+  it('clears the previous error when another client is selected', async () => {
+    const otherClient = { id: 'client-2', name: 'Bia', instagram_name: '@bia.vintage', email: 'bia@example.com' }
+    mock.onGet('/clients').reply(200, [client, otherClient])
+    mock.onGet('clients/client-1/active-bag').reply(200, null)
+    mock.onGet('clients/client-2/active-bag').reply(200, activeBag)
+    mock.onPost('/bags').reply(409, {
+      message: 'Client already have a active bag, can not create a new one.',
+    })
+    renderSales()
+
+    const user = await selectClient()
+    await user.click(await screen.findByRole('button', { name: 'Criar Sacolinha' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Este cliente já tem uma sacolinha ativa.',
+    )
+
+    await user.click(screen.getByRole('combobox', { name: 'Cliente' }))
+    await user.click(await screen.findByText('@bia.vintage'))
+
+    await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument())
+  })
 })

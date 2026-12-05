@@ -57,6 +57,9 @@ export function Sales() {
     }, [fetchAllClients, fetchAllProducts])
 
     useEffect(() => {
+        // o erro era do cliente anterior
+        setSalesError(null)
+
         if (selectedClientId) {
             setValue("bag_id", "")
 
