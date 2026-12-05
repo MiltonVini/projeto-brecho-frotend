@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom"
 import { LoadingModal } from "./loadingModal"
 
 export function Bags() {
-    const { bags, isLoading, searchTerm } = UseBag()
+    const { bags, isLoading, searchTerm, filters } = UseBag()
 
     const navigate = useNavigate()
 
@@ -19,6 +19,9 @@ export function Bags() {
     }
 
     const filteredBags = bags?.filter((bag) => bag.client.instagram_name.toLowerCase().includes(searchTerm.toLowerCase()))
+
+    // loja sem nenhuma sacolinha: lista vazia sem filtro de status nem busca
+    const isStoreEmpty = bags?.length === 0 && filters.is_delivered === undefined && searchTerm === ""
 
     return (
         <div className="w-5/6 rounded-sm border border-gray-300">
@@ -44,6 +47,15 @@ export function Bags() {
                       </tbody>                  
                     ) : (
                         <tbody>
+                        {
+                            isStoreEmpty && (
+                                <tr>
+                                    <td colSpan={4} className="px-6 py-10 text-center text-gray-600">
+                                        Nenhuma sacolinha cadastrada ainda.
+                                    </td>
+                                </tr>
+                            )
+                        }
                         {
                             filteredBags?.map((bag) => (
                                 <tr key={bag.id} className="border-b border-dark">

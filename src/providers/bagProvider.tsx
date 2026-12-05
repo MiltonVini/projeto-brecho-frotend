@@ -133,13 +133,21 @@ export function BagProvider({ children }: BagProviderProps) {
 
   const fetchAllBags = useCallback(async (params?: GetBagsParams) => {
     setIsLoading(true)
+    const requestToken = localStorage.getItem('authToken')
 
     try {
+        // só o filtro conhecido vai na query; o tenant vem do token
         const response = await api.get('/bags', {
-          params: params
+          params: { is_delivered: params?.is_delivered }
         })
+
+        // resposta de uma sessão que já saiu: não pode aparecer para a próxima loja
+        if (localStorage.getItem('authToken') !== requestToken) return
+
         setBags(response.data)
     } catch (error) {
+        // null distingue "falhou ao carregar" de "loja sem sacolinhas"
+        setBags(null)
         console.error(error)
     } finally {
       setTimeout(() => {
@@ -154,7 +162,9 @@ export function BagProvider({ children }: BagProviderProps) {
 
       setBagDetails(response.data)
     } catch (error) {
-      console.error(error)
+      // não mantém o detalhe de outra sacolinha; a página exibe o erro
+      setBagDetails(null)
+      throw error
     }
   },[])
 
@@ -273,6 +283,21 @@ export function BagProvider({ children }: BagProviderProps) {
     await fetchClientActiveBag(clientId)
 }
 
+  // limpa os dados da loja em memória ao sair, para a próxima conta não vê-los
+  const resetBagState = useCallback(() => {
+    setBags([])
+    setBagDetails(null)
+    setClient(null)
+    setProductsDetails(null)
+    setBagSales([])
+    setClients([])
+    setProducts([])
+    setClientActiveBag(null)
+    // mantém a referência quando já está vazio, para não disparar outro GET /bags sem token
+    setFilters((current) => (Object.keys(current).length ? {} : current))
+    setSearchTerm("")
+  }, [])
+
   useEffect(() => {
     fetchAllBags(filters)
   }, [filters, fetchAllBags])
@@ -310,7 +335,8 @@ export function BagProvider({ children }: BagProviderProps) {
                 showToast,
                 isLoading,
                 searchTerm,
-                setSearchTerm
+                setSearchTerm,
+                resetBagState
 
             }
         }>
