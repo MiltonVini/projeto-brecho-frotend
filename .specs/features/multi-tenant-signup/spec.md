@@ -114,6 +114,7 @@ O backend passou a ser multi-tenant (`main` de `projeto-brecho`, AD-004 de lá):
 2. **TEN-02** — WHEN a pessoa usa "Sair" THEN o sistema SHALL esvaziar sacolinhas, detalhe de sacolinha, cliente, clientes, produtos, vendas, sacola ativa, filtros e busca mantidos pelo `BagProvider`.
 3. **TEN-03** — WHEN outra conta entra depois de "Sair" THEN o sistema SHALL exibir em `/bags` apenas as sacolinhas devolvidas pelo `GET /bags` dessa conta.
 4. **TEN-04** — The sistema SHALL não enviar o campo `user_id` em nenhum corpo, query ou parâmetro de requisição.
+5. **TEN-05** — IF a resposta de `GET /bags` pedida antes do "Sair" chega depois dele THEN o sistema SHALL descartá-la e manter a lista vazia. (Achado do verificador, 2026-12-05.)
 
 **Independent Test**: Entrar com a conta A, ver a lista, usar "Sair", entrar com a conta B (vazia) e ver a lista vazia, sem nenhuma sacolinha de A.
 
@@ -135,7 +136,9 @@ O backend passou a ser multi-tenant (`main` de `projeto-brecho`, AD-004 de lá):
 6. **ERR-06** — IF `POST /sales` responde `404` com "Product not found" ou "Bag not found" THEN o sistema SHALL exibir "Produto não encontrado." ou "Sacolinha não encontrada.", respectivamente, e não exibir mensagem de sucesso.
 7. **ERR-07** — IF `POST /products` falha THEN o sistema SHALL exibir a mensagem pt-BR correspondente ao `message` e não exibir o modal de sucesso.
 8. **ERR-08** — IF a resposta de erro traz um `message` fora do mapa THEN o sistema SHALL exibir "Não foi possível concluir a operação. Tente novamente."
-9. **ERR-09** — The tradução de `message` do backend para pt-BR SHALL ficar num único módulo, usado por todas as telas.
+9. **ERR-09** — The tradução de `message` do backend para pt-BR SHALL ficar num único módulo, usado por todas as telas, inclusive o login ("Invalid Credentials Error" → "Email ou senha inválidos.").
+10. **ERR-10** — IF `GET /bags` falha THEN o sistema SHALL não exibir "Nenhuma sacolinha cadastrada ainda.". (Achado do verificador, 2026-12-05.)
+11. **ERR-11** — WHEN a pessoa escolhe outro cliente na tela de vendas THEN o sistema SHALL apagar a mensagem de erro anterior. (Achado do verificador, 2026-12-05.)
 
 **Independent Test**: Com conta nova, abrir `/bags` e ver o texto de lista vazia; cadastrar o mesmo e-mail de cliente duas vezes e ver a mensagem de duplicidade sem modal de sucesso.
 
@@ -182,6 +185,7 @@ O backend passou a ser multi-tenant (`main` de `projeto-brecho`, AD-004 de lá):
 | TEN-02 | P1: Sair e trocar de loja | Tasks | Implementing |
 | TEN-03 | P1: Sair e trocar de loja | Tasks | Implementing |
 | TEN-04 | P1: Sair e trocar de loja | Tasks | Implementing |
+| TEN-05 | P1: Sair e trocar de loja | Verify | Implementing |
 | ERR-01 | P1: Loja nova e erros visíveis | Tasks | Implementing |
 | ERR-02 | P1: Loja nova e erros visíveis | Tasks | Implementing |
 | ERR-03 | P1: Loja nova e erros visíveis | Tasks | Implementing |
@@ -191,8 +195,10 @@ O backend passou a ser multi-tenant (`main` de `projeto-brecho`, AD-004 de lá):
 | ERR-07 | P1: Loja nova e erros visíveis | Tasks | Implementing |
 | ERR-08 | P1: Loja nova e erros visíveis | Tasks | Implementing |
 | ERR-09 | P1: Loja nova e erros visíveis | Tasks | Implementing |
+| ERR-10 | P1: Loja nova e erros visíveis | Verify | Implementing |
+| ERR-11 | P1: Loja nova e erros visíveis | Verify | Implementing |
 
-**Coverage:** 38 total, 38 mapped to tasks, 0 unmapped
+**Coverage:** 41 total, 41 mapped to checks, 0 unmapped
 
 ---
 

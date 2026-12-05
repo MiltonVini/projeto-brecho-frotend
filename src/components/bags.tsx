@@ -21,7 +21,7 @@ export function Bags() {
     const filteredBags = bags?.filter((bag) => bag.client.instagram_name.toLowerCase().includes(searchTerm.toLowerCase()))
 
     // loja sem nenhuma sacolinha: lista vazia sem filtro de status nem busca
-    const isStoreEmpty = !bags?.length && filters.is_delivered === undefined && searchTerm === ""
+    const isStoreEmpty = bags?.length === 0 && filters.is_delivered === undefined && searchTerm === ""
 
     return (
         <div className="w-5/6 rounded-sm border border-gray-300">

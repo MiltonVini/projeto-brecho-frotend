@@ -70,4 +70,18 @@ describe('Bags', () => {
     await waitFor(() => expect(screen.queryByText('@ana')).not.toBeInTheDocument())
     expect(screen.queryByText(EMPTY_MESSAGE)).not.toBeInTheDocument()
   })
+
+  it('does not show the empty list message when loading the bags fails', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    mock.onGet('/bags').reply(500, { message: 'Internal Server Error' })
+    renderBagList()
+
+    await waitFor(() => expect(mock.history.get).toHaveLength(1))
+    await vi.advanceTimersByTimeAsync(3000)
+
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Entregue' })).toBeInTheDocument(),
+    )
+    expect(screen.queryByText(EMPTY_MESSAGE)).not.toBeInTheDocument()
+  })
 })

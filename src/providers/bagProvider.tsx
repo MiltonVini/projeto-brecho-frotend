@@ -140,6 +140,8 @@ export function BagProvider({ children }: BagProviderProps) {
         })
         setBags(response.data)
     } catch (error) {
+        // null distingue "falhou ao carregar" de "loja sem sacolinhas"
+        setBags(null)
         console.error(error)
     } finally {
       setTimeout(() => {

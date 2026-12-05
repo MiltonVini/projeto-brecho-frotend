@@ -511,12 +511,21 @@ Proof: run unit | ✓ getApiErrorMessage > falls back to the generic message for
 **C38** - Cada `message` do contrato tem seu texto pt-BR no módulo único (ERR-09, AC 9)
 Proof: run unit | ✓ getApiErrorMessage > translates every contract message
 
+**C39** - Falha em `GET /bags` não exibe o texto de loja vazia (ERR-10, AC 10)
+Proof: run unit | ✓ Bags > does not show the empty list message when loading the bags fails
+
+**C40** - Troca de cliente na tela de vendas apaga o erro anterior (ERR-11, AC 11)
+Proof: run unit | ✓ Sales > clears the previous error when another client is selected
+
+**C41** - Lista de sacolinhas que chega depois do "Sair" é descartada (TEN-05, AC 5)
+Proof: run unit | ✓ Sidebar > ignores a bag list that arrives after signing out
+
 ---
 
 ## Handoff
 
-**Settled mid-build:** 2026-12-05 - execução inline nesta sessão: o usuário respondeu "pode executar" sem aceitar a oferta de subagentes, que nunca são disparados sem aceite. 2026-12-05 - convenção de commit: gitmoji antes do tipo, como no resto do repositório e na feature `frontend-stabilization`; `check_commit.py` rejeita o prefixo e é ignorado aqui. Decisão do agente, não do usuário.
-**Dispatched:** Verifier (round 1) at `ba58336`, diff `07158b9..ba58336`
+**Settled mid-build:** 2026-12-05 - execução inline nesta sessão: o usuário respondeu "pode executar" sem aceitar a oferta de subagentes, que nunca são disparados sem aceite. 2026-12-05 - convenção de commit: gitmoji antes do tipo, como no resto do repositório e na feature `frontend-stabilization`; `check_commit.py` rejeita o prefixo e é ignorado aqui. Decisão do agente, não do usuário. 2026-12-05 - achados do verificador: corrigir os 2 bugs, reforçar os 5 testes, traduzir o erro do login para "Email ou senha inválidos.", ignorar a lista de sacolinhas que chega depois do "Sair" e limpar o erro da tela de vendas ao trocar de cliente — user: "Pode seguir".
+**Dispatched:** Verifier (round 1) at `ba58336`, diff `07158b9..ba58336` - returned: FAIL, 8 achados
 **Walked:** pendente - não há navegador que o agente consiga controlar nesta sessão; o roteiro de caminhada foi entregue ao usuário
 
 ---
