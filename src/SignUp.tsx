@@ -1,5 +1,6 @@
 import { useForm } from "react-hook-form"
 import { useState } from "react"
+import axios from "axios"
 import { Link, useNavigate } from "react-router-dom"
 import { useAuth } from "./hooks/authHooks"
 import { getApiErrorMessage } from "./lib/apiErrors"
@@ -34,6 +35,12 @@ export function SignUp() {
 
       navigate("/", { state: { signedUpEmail: data.email.trim() } })
     } catch (error) {
+      // qualquer 400 é dado inválido, mesmo quando o Fastify responde com a própria mensagem
+      if (axios.isAxiosError(error) && error.response?.status === 400) {
+        setSignUpError("Dados inválidos. Confira os campos e tente novamente.")
+        return
+      }
+
       setSignUpError(getApiErrorMessage(error, "Não foi possível criar a conta. Tente novamente."))
     }
   }

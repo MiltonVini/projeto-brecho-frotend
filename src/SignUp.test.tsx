@@ -155,8 +155,11 @@ describe('SignUp', () => {
     expect(screen.queryByText('tela de login')).not.toBeInTheDocument()
   })
 
-  it('shows the invalid data message on 400', async () => {
-    mock.onPost('/users').reply(400, { message: 'Validation error.', issues: {} })
+  it.each([
+    [{ message: 'Validation error.', issues: {} }],
+    [{ message: 'body must be object' }],
+  ])('shows the invalid data message on 400 (%o)', async (body) => {
+    mock.onPost('/users').reply(400, body)
     renderSignUp()
 
     await fillAndSubmit()
@@ -166,16 +169,23 @@ describe('SignUp', () => {
     )
   })
 
-  it('shows the generic sign up failure message on a network error', async () => {
-    mock.onPost('/users').networkError()
-    renderSignUp()
+  it.each(['no response', 'status 500'])(
+    'shows the generic sign up failure message on a network error or another status (%s)',
+    async (failure) => {
+      if (failure === 'no response') {
+        mock.onPost('/users').networkError()
+      } else {
+        mock.onPost('/users').reply(500, { message: 'Internal Server Error' })
+      }
+      renderSignUp()
 
-    await fillAndSubmit()
+      await fillAndSubmit()
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Não foi possível criar a conta. Tente novamente.',
-    )
-  })
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        'Não foi possível criar a conta. Tente novamente.',
+      )
+    },
+  )
 
   it('disables the create account button while submitting', async () => {
     let release: () => void = () => {}
