@@ -1,6 +1,6 @@
 # multi-tenant-signup proofs
 
-**HEAD**: 7f595fc
+**HEAD**: 546ed59
 **Tree**: clean
 **Shell**: /bin/sh
 **Result**: 43 pass, 0 fail
