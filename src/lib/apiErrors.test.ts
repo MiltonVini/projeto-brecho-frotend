@@ -25,6 +25,7 @@ describe('getApiErrorMessage', () => {
     [404, 'Bag not found', 'Sacolinha não encontrada.'],
     [409, 'Can not associate a product that hasnt been sold with a bag.', 'Este produto ainda não foi vendido.'],
     [400, 'Validation error.', 'Dados inválidos. Confira os campos e tente novamente.'],
+    [401, 'Invalid Credentials Error', 'Email ou senha inválidos.'],
   ])('translates every contract message (%i %s)', (status, message, expected) => {
     expect(getApiErrorMessage(responseError(status, message))).toBe(expected)
   })

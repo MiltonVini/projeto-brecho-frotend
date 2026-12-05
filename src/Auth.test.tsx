@@ -74,7 +74,7 @@ describe('Auth', () => {
     await fillAndSubmit()
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Invalid Credentials Error',
+      'Email ou senha inválidos.',
     )
     expect(navigate).not.toHaveBeenCalled()
   })

@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { useState } from "react";
-import axios from "axios";
 import { api } from "./lib/axios";
+import { getApiErrorMessage } from "./lib/apiErrors";
 import { UseBag } from "./hooks/bagHooks";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -42,11 +42,7 @@ export function Auth() {
         setShouldRefreshBags(true)
         navigate('/bags')
     } catch (error) {
-        const message = axios.isAxiosError(error)
-            ? error.response?.data?.message
-            : undefined
-
-        setAuthError(message ?? "Email ou senha invalidos.")
+        setAuthError(getApiErrorMessage(error, "Email ou senha inválidos."))
     }
   }
 

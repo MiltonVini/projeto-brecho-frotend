@@ -12,6 +12,7 @@ const apiErrorMessages: Record<string, string> = {
     "Bag not found": "Sacolinha não encontrada.",
     "Can not associate a product that hasnt been sold with a bag.": "Este produto ainda não foi vendido.",
     "Validation error.": "Dados inválidos. Confira os campos e tente novamente.",
+    "Invalid Credentials Error": "Email ou senha inválidos.",
 }
 
 export function getApiErrorMessage(error: unknown, fallback = GENERIC_ERROR_MESSAGE) {
