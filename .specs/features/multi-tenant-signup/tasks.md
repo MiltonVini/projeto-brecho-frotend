@@ -128,7 +128,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ---
 
-### T3: Tela de cadastro de loja
+### T3: ✅ Tela de cadastro de loja
 
 **What**: Página `SignUp` em `/signup` (pública) com Nome, Email, Senha, Confirmar senha e "Criar conta", validação, botão desabilitado no envio, erros traduzidos e navegação para `/` com o e-mail no `state` após `201`.
 **Where**: `src/SignUp.tsx` (e a rota em `src/Routes.tsx`)
@@ -138,15 +138,15 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Rota `/signup` registrada sem `ProtectedRoute`
-- [ ] Link "Já tenho conta" leva para `/`
-- [ ] Cada regra de validação exibe sua mensagem e não chama a API
-- [ ] `201` navega para `/` com `{ signedUpEmail }` no `state`, sem chamar `POST /authenticate`
-- [ ] `409`, `400` e falha sem resposta exibem os textos de SIGN-12, SIGN-13 e SIGN-14
-- [ ] Botão "Criar conta" desabilitado enquanto a requisição está pendente
-- [ ] Spec `src/SignUp.test.tsx` criada
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 37 tests pass
+- [x] Rota `/signup` registrada sem `ProtectedRoute`
+- [x] Link "Já tenho conta" leva para `/`
+- [x] Cada regra de validação exibe sua mensagem e não chama a API
+- [x] `201` navega para `/` com `{ signedUpEmail }` no `state`, sem chamar `POST /authenticate`
+- [x] `409`, `400` e falha sem resposta exibem os textos de SIGN-12, SIGN-13 e SIGN-14
+- [x] Botão "Criar conta" desabilitado enquanto a requisição está pendente
+- [x] Spec `src/SignUp.test.tsx` criada
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 37 tests pass
 
 **Tests**: unit
 **Gate**: quick
