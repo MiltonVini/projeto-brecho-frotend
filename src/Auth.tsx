@@ -1,4 +1,6 @@
 import { useForm } from "react-hook-form";
+import { useState } from "react";
+import axios from "axios";
 import { api } from "./lib/axios";
 import { useNavigate } from "react-router-dom";
 
@@ -15,26 +17,30 @@ export function Auth() {
   } = useForm<LoginFormData>()
 
   const navigate = useNavigate()
+  const [authError, setAuthError] = useState<string | null>(null)
 
-  const onSubmit = async(data: LoginFormData) => {
-    console.log("Dados de login:", data)
+  const onSubmit = async (data: LoginFormData) => {
+    setAuthError(null)
 
     try {
         const response = await api.post('/authenticate', data)
 
         const authToken = response.data.authToken
 
-        if (authToken) {
-            localStorage.setItem('authToken', authToken)
-
-            setTimeout(() => {
-                navigate('/bags')
-            }, 2000)
+        if (!authToken) {
+            setAuthError("Nao foi possivel entrar. Tente novamente.")
+            return
         }
-    } catch (error) {
-        console.error(error)
-    }
 
+        localStorage.setItem('authToken', authToken)
+        navigate('/bags')
+    } catch (error) {
+        const message = axios.isAxiosError(error)
+            ? error.response?.data?.message
+            : undefined
+
+        setAuthError(message ?? "Email ou senha invalidos.")
+    }
   }
 
   return (
@@ -44,8 +50,9 @@ export function Auth() {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
             <input
+              id="email"
               type="email"
               className="w-full p-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               {...register("email", { required: "Email é obrigatório" })}
@@ -56,8 +63,9 @@ export function Auth() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">Senha</label>
             <input
+              id="password"
               type="password"
               className="w-full p-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               {...register("password", {
@@ -72,6 +80,10 @@ export function Auth() {
               <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
             )}
           </div>
+
+          {authError && (
+            <p role="alert" className="text-red-500 text-sm">{authError}</p>
+          )}
 
           <button
             type="submit"

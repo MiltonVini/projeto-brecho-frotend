@@ -5,18 +5,26 @@ import { Sales } from "./Sales"
 import { Clients } from "./Clients"
 import { Products } from "./Products"
 import { Auth } from "./Auth"
+import { ProtectedRoute } from "./components/protectedRoute"
+
+// exportada sem o Router para que o teste monte a tabela real em memoria
+export const AppRoutesTable = () => {
+    return (
+        <Routes>
+            <Route path="/" element={<Auth />} />
+            <Route path="/bags" element={<ProtectedRoute><App /></ProtectedRoute>} />
+            <Route path="/bag/:id" element={<ProtectedRoute><BagDetails /></ProtectedRoute>} />
+            <Route path="/sales" element={<ProtectedRoute><Sales /></ProtectedRoute>} />
+            <Route path="/clients" element={<ProtectedRoute><Clients/></ProtectedRoute>} />
+            <Route path="/products" element={<ProtectedRoute><Products /></ProtectedRoute>} />
+        </Routes>
+    )
+}
 
 export const AppRoutes = () => {
     return (
         <Router>
-            <Routes>
-                <Route path="/" element={<Auth />} />
-                <Route path="/bags" element={<App />} />
-                <Route path="/bag/:id" element={<BagDetails />} />
-                <Route path="/sales" element={<Sales />} />
-                <Route path="/clients" element={<Clients/>} />
-                <Route path="/products" element={<Products />} />
-            </Routes>
+            <AppRoutesTable />
         </Router>
     )
 }
