@@ -8,19 +8,23 @@ import { ICreateProductFormInput } from "./providers/bagProvider";
 import { useState } from "react";
 import { Modal } from "./components/modal";
 import { Layout } from "./components/layout";
+import { getApiErrorMessage } from "./lib/apiErrors";
 
 export function Products() {
     const [showModal, setShowModal] = useState(false)
+    const [createProductError, setCreateProductError] = useState<string | null>(null)
     const { register, handleSubmit, reset } = useForm<ICreateProductFormInput>()
     const { onCreateProductFormSubmit } = UseBag()
 
     const handleCreateProduct = async (data: ICreateProductFormInput) => {
+        setCreateProductError(null)
+
         try {
             await onCreateProductFormSubmit(data)
             setShowModal(true)
             reset()
         } catch (error) {
-            console.log(error)
+            setCreateProductError(getApiErrorMessage(error))
         } finally {
             setTimeout(() => {
                 setShowModal(false)
@@ -83,6 +87,10 @@ export function Products() {
                         
                         />
 
+
+                        {createProductError && (
+                            <p role="alert" className="m-2 text-red-500 text-sm">{createProductError}</p>
+                        )}
 
                         <button 
                             type="submit"

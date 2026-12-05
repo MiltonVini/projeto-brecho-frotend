@@ -369,7 +369,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ---
 
-### T13: Erro no cadastro de produto
+### T13: ✅ Erro no cadastro de produto
 
 **What**: `Products` exibe o erro traduzido em vez do modal quando `POST /products` falha.
 **Where**: `src/Products.tsx` (modify)
@@ -379,10 +379,10 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] `400` "Validation error." mostra "Dados inválidos. Confira os campos e tente novamente." e não abre o `Modal`
-- [ ] Spec `src/Products.test.tsx` criada (ou estendida, se a T5 de `frontend-stabilization` já a tiver criado)
-- [ ] Gate check passes: `npm run build && npm run lint && npx vitest run`
-- [ ] Test count: 64 tests pass
+- [x] `400` "Validation error." mostra "Dados inválidos. Confira os campos e tente novamente." e não abre o `Modal`
+- [x] Spec `src/Products.test.tsx` criada (ou estendida, se a T5 de `frontend-stabilization` já a tiver criado)
+- [x] Gate check passes: `npm run build && npm run lint && npx vitest run`
+- [x] Test count: 64 tests pass
 
 **Tests**: unit
 **Gate**: build
