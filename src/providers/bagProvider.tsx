@@ -133,12 +133,17 @@ export function BagProvider({ children }: BagProviderProps) {
 
   const fetchAllBags = useCallback(async (params?: GetBagsParams) => {
     setIsLoading(true)
+    const requestToken = localStorage.getItem('authToken')
 
     try {
         // só o filtro conhecido vai na query; o tenant vem do token
         const response = await api.get('/bags', {
           params: { is_delivered: params?.is_delivered }
         })
+
+        // resposta de uma sessão que já saiu: não pode aparecer para a próxima loja
+        if (localStorage.getItem('authToken') !== requestToken) return
+
         setBags(response.data)
     } catch (error) {
         // null distingue "falhou ao carregar" de "loja sem sacolinhas"

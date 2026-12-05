@@ -183,4 +183,42 @@ describe('Sidebar', () => {
       searchTerm: '',
     })
   })
+
+  it('ignores a bag list that arrives after signing out', async () => {
+    localStorage.setItem('authToken', 'token-loja-a')
+    let releaseBagsOfA: () => void = () => {}
+    mock.onGet('/bags').reply(
+      () =>
+        new Promise((resolve) => {
+          releaseBagsOfA = () => resolve([200, bagsByToken['token-loja-a']])
+        }),
+    )
+
+    function BagsProbe() {
+      const { bags } = UseBag()
+      return <p data-testid="bags">{JSON.stringify(bags)}</p>
+    }
+
+    render(
+      <AuthProvider>
+        <BagProvider>
+          <MemoryRouter initialEntries={['/bags']}>
+            <BagsProbe />
+            <Routes>
+              <Route path="/" element={<Auth />} />
+              <Route path="/bags" element={<App />} />
+            </Routes>
+          </MemoryRouter>
+        </BagProvider>
+      </AuthProvider>,
+    )
+    await waitFor(() => expect(mock.history.get).toHaveLength(1))
+
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Sair' }))
+    releaseBagsOfA()
+    await new Promise((resolve) => setTimeout(resolve, 50))
+
+    expect(screen.getByTestId('bags')).toHaveTextContent('[]')
+    expect(screen.queryByText('@cliente_da_loja_a')).not.toBeInTheDocument()
+  })
 })
