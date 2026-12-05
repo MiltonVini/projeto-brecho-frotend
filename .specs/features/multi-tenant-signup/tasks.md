@@ -277,7 +277,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ---
 
-### T9: Lista de sacolinhas vazia
+### T9: ✅ Lista de sacolinhas vazia
 
 **What**: Texto "Nenhuma sacolinha cadastrada ainda." na lista quando `GET /bags` volta vazia sem filtro nem busca.
 **Where**: `src/components/bags.tsx` (modify)
@@ -287,11 +287,11 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Lista vazia sem filtro mostra o texto
-- [ ] Lista vazia por causa de busca ativa não mostra o texto
-- [ ] Spec `src/components/bags.test.tsx` criada
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 56 tests pass
+- [x] Lista vazia sem filtro mostra o texto
+- [x] Lista vazia por causa de filtro de status não mostra o texto (a busca é aplicada sobre uma lista já não vazia, então só o filtro do servidor esvazia `bags`)
+- [x] Spec `src/components/bags.test.tsx` criada
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 56 tests pass
 
 **Tests**: unit
 **Gate**: quick
