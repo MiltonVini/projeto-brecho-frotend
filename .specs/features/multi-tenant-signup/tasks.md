@@ -226,7 +226,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 ---
 
-### T7: Tela de cadastro de sacolinha
+### T7: ✅ Tela de cadastro de sacolinha
 
 **What**: Página `NewBag` em `/bags/new` (protegida) que carrega clientes, exige um cliente, envia `POST /bags` com `{ client_id }`, mostra o `Modal` de sucesso e os erros traduzidos, e o aviso de loja sem clientes.
 **Where**: `src/NewBag.tsx` (e a rota em `src/Routes.tsx`)
@@ -236,16 +236,17 @@ T8 → T9 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Rota `/bags/new` registrada com `ProtectedRoute`
-- [ ] Campo "Cliente" lista os clientes por `instagram_name`
-- [ ] Lista vazia mostra o aviso de BAG-04 com link para `/clients`, sem formulário
-- [ ] Envio sem cliente mostra "Cliente é obrigatório" e não chama a API
-- [ ] `201` exibe o `Modal` por 3000 ms, limpa o campo e marca a lista para recarregar
-- [ ] `409` e `404` exibem os textos de BAG-08 e BAG-09, sem `Modal`
-- [ ] Botão "Cadastrar" desabilitado enquanto a requisição está pendente
-- [ ] Spec `src/NewBag.test.tsx` criada; `src/Routes.test.tsx` estendido para `/bags/new`
-- [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 54 tests pass
+- [x] Rota `/bags/new` registrada com `ProtectedRoute`
+- [x] Campo "Cliente" lista os clientes por `instagram_name`
+- [x] Lista vazia mostra o aviso de BAG-04 com link para `/clients`, sem formulário
+- [x] Envio sem cliente mostra "Cliente é obrigatório" e não chama a API
+- [x] `201` exibe o `Modal` por 3000 ms, limpa o campo e marca a lista para recarregar
+- [x] `409` e `404` exibem os textos de BAG-08 e BAG-09, sem `Modal`
+- [x] Botão "Cadastrar" desabilitado enquanto a requisição está pendente
+- [x] Spec `src/NewBag.test.tsx` criada; `src/Routes.test.tsx` estendido para `/bags/new`
+- [x] `SelectInput` ganhou `inputId` (rótulo acessível) e `rules` (validação obrigatória), e passa `null` ao `react-select` quando o campo está vazio, para o campo realmente limpar após o cadastro
+- [x] Gate check passes: `npx vitest run --reporter=verbose`
+- [x] Test count: 53 tests pass (plano previa 54; o pedido de recarga da lista ficou dentro do teste de sucesso)
 
 **Tests**: unit
 **Gate**: quick
@@ -267,7 +268,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 - [ ] Acionar "Cadastrar Sacolinha" exibe a tela de `/bags/new`
 - [ ] `.specs/features/frontend-stabilization/tasks.md` T13 e `spec.md` FSTAB-23 citam `/bags/new` e AD-002
 - [ ] Gate check passes: `npm run build && npm run lint && npx vitest run`
-- [ ] Test count: 55 tests pass
+- [ ] Test count: 54 tests pass
 
 **Tests**: unit
 **Gate**: build
@@ -290,7 +291,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 - [ ] Lista vazia por causa de busca ativa não mostra o texto
 - [ ] Spec `src/components/bags.test.tsx` criada
 - [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 57 tests pass
+- [ ] Test count: 56 tests pass
 
 **Tests**: unit
 **Gate**: quick
@@ -312,7 +313,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 - [ ] `404` em `GET /bags/:bag_id` mostra "Sacolinha não encontrada." no lugar do detalhe
 - [ ] Spec `src/BagDetails.test.tsx` criada
 - [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 58 tests pass
+- [ ] Test count: 57 tests pass
 
 **Tests**: unit
 **Gate**: quick
@@ -334,7 +335,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 - [ ] `409` "Client already exists" mostra "Já existe um cliente com este e-mail na sua loja." e não abre o `Modal`
 - [ ] Spec `src/Clients.test.tsx` criada
 - [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 59 tests pass
+- [ ] Test count: 58 tests pass
 
 **Tests**: unit
 **Gate**: quick
@@ -359,7 +360,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 - [ ] Nenhum desses casos abre o `Modal`
 - [ ] Spec `src/Sales.test.tsx` criada
 - [ ] Gate check passes: `npx vitest run --reporter=verbose`
-- [ ] Test count: 64 tests pass
+- [ ] Test count: 63 tests pass
 
 **Tests**: unit
 **Gate**: quick
@@ -381,7 +382,7 @@ T8 → T9 → T10 → T11 → T12 → T13
 - [ ] `400` "Validation error." mostra "Dados inválidos. Confira os campos e tente novamente." e não abre o `Modal`
 - [ ] Spec `src/Products.test.tsx` criada (ou estendida, se a T5 de `frontend-stabilization` já a tiver criado)
 - [ ] Gate check passes: `npm run build && npm run lint && npx vitest run`
-- [ ] Test count: 65 tests pass
+- [ ] Test count: 64 tests pass
 
 **Tests**: unit
 **Gate**: build
