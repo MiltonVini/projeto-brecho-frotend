@@ -24,14 +24,14 @@ export function Bags() {
     const isStoreEmpty = bags?.length === 0 && filters.is_delivered === undefined && searchTerm === ""
 
     return (
-        <div className="w-5/6 rounded-sm border border-gray-300">
+        <div className="w-full 2xl:w-5/6 overflow-x-auto rounded-sm border border-gray-300">
             <table className="w-full bg-white">
                 <thead className="border-b border-dark">
                     <tr>
-                        <th className="px-6 py-3 text-left rounded-tl-lg">Cliente</th>
-                        <th className="px-6 py-3 text-center">Status</th>
-                        <th className="px-6 py-3 text-center">Data de Criação</th>
-                        <th className="px-6 py-3 text-center rounded-tr-lg">Data de Entrega</th>
+                        <th className="px-3 md:px-6 md:min-w-64 py-3 text-left rounded-tl-lg">Cliente</th>
+                        <th className="px-3 md:px-6 py-3 text-center">Status</th>
+                        <th className="hidden md:table-cell px-6 py-3 text-center">Data de Criação</th>
+                        <th className="hidden xl:table-cell px-6 py-3 text-center rounded-tr-lg">Data de Entrega</th>
                     </tr>
                 </thead>
                 {
@@ -59,21 +59,25 @@ export function Bags() {
                         {
                             filteredBags?.map((bag) => (
                                 <tr key={bag.id} className="border-b border-dark">
-                                    <td className="px-6 py-3 text-left">
+                                    <td className="px-3 md:px-6 py-3 text-left">
                                         <button 
-                                            className="text-[#054AA4] bg-transparent border-0 cursor-pointer"
+                                            className="text-[#054AA4] text-left [overflow-wrap:anywhere] bg-transparent border-0 cursor-pointer"
                                             onClick={() => handleRedirect(bag.id)}    
                                         >
                                             {bag.client.instagram_name}
                                         </button>
+                                        {/* no celular as colunas de data ficam ocultas; a criacao aparece aqui */}
+                                        <p className="md:hidden text-xs text-gray-500 mt-1">
+                                            {`Criada em ${format(new Date(bag.created_at), 'dd/MM/yyyy')}`}
+                                        </p>
                                     </td>
-                                    <td className="px-6 py-3 text-center">
-                                        <span className={`px-4 py-2 rounded-xl ${isDeliveredFieldClass(bag.is_delivered)}`}>
+                                    <td className="px-3 md:px-6 py-3 text-center">
+                                        <span className={`inline-block whitespace-nowrap px-3 py-1 text-sm md:px-4 md:py-2 md:text-base rounded-xl ${isDeliveredFieldClass(bag.is_delivered)}`}>
                                             {bag.is_delivered ? 'Entregue' : 'Entrega a Combinar'}
                                         </span>
                                     </td>
-                                    <td className="px-6 py-3 text-center">{format(new Date(bag.created_at), 'dd/MM/yyyy')}</td>
-                                    <td className="px-6 py-3 text-center">{bag.delivered_at ? format(new Date(bag.delivered_at), 'dd/MM/yyyy') : '-'}</td>
+                                    <td className="hidden md:table-cell px-6 py-3 text-center">{format(new Date(bag.created_at), 'dd/MM/yyyy')}</td>
+                                    <td className="hidden xl:table-cell px-6 py-3 text-center">{bag.delivered_at ? format(new Date(bag.delivered_at), 'dd/MM/yyyy') : '-'}</td>
                                 </tr>
                             ))
                         }
