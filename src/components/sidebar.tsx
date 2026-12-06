@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import styles from './styles/sidebar.module.css'
-import { Bag, Tag, User, ShoppingCart, TShirt, X, SignOut } from '@phosphor-icons/react'
+import { Bag, Tag, User, ShoppingCart, TShirt, X, SignOut, Headset, Wallet } from '@phosphor-icons/react'
 import { useAuth } from '../hooks/authHooks'
 import { UseBag } from '../hooks/bagHooks'
 
@@ -11,6 +11,12 @@ interface SidebarProps {
 
 const linkClassName = ({ isActive }: { isActive: boolean }) =>
     `${styles.linkItem} ${isActive ? styles.active : ''}`
+
+// módulos planejados: aparecem no menu, mas ainda sem página
+const comingSoonItems = [
+    { label: 'Central de Atendimento', Icon: Headset },
+    { label: 'Gestão Financeira', Icon: Wallet },
+]
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
     const { signOut } = useAuth()
@@ -69,6 +75,21 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                         <User size={22} /> Cadastrar Cliente
                     </NavLink>
                 </li>
+                {comingSoonItems.map(({ label, Icon }) => (
+                    <li key={label}>
+                        <span
+                            aria-disabled="true"
+                            title="Em breve"
+                            className={`${styles.linkItem} ${styles.disabled}`}
+                        >
+                            <Icon size={22} />
+                            <span className={styles.soonLabel}>
+                                {label}
+                                <span className={styles.soonBadge}>Em breve</span>
+                            </span>
+                        </span>
+                    </li>
+                ))}
             </ul>
 
             <div className={styles.footer}>
