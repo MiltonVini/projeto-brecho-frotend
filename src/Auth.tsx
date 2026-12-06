@@ -49,7 +49,7 @@ export function Auth() {
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
-        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Unusal Shop</h2>
+        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Projeto Brechó</h2>
 
         {signedUpEmail && (
           <p className="bg-[#DFF3E7] text-green-800 border border-[#84D19B] rounded-sm p-2 text-sm mb-5">

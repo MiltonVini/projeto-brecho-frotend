@@ -19,7 +19,7 @@ describe('AppRoutes', () => {
       )
 
       expect(
-        screen.getByRole('heading', { name: 'Unusal Shop' }),
+        screen.getByRole('heading', { name: 'Projeto Brechó' }),
       ).toBeInTheDocument()
     },
   )
@@ -31,7 +31,7 @@ describe('AppRoutes', () => {
       </MemoryRouter>,
     )
 
-    expect(screen.getByRole('heading', { name: 'Unusal Shop' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Projeto Brechó' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Cadastrar Sacolinha' })).not.toBeInTheDocument()
   })
 
