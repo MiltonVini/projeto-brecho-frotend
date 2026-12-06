@@ -36,7 +36,7 @@ export function ProductCatalog({control, name} : ProductCatalogProps) {
                 }
 
                 return (
-                    <div className="m-2">
+                    <div className="my-2">
                         <div className={styles.searchWrapper}>
                             <MagnifyingGlass size={32} color="#1c1c1c" className={styles.searchIcon} />
                             <input
@@ -53,7 +53,7 @@ export function ProductCatalog({control, name} : ProductCatalogProps) {
                         <div className={`${styles.row} ${styles.header}`}>
                             <span className={styles.checkbox}></span>
                             <span>Produto</span>
-                            <span>Código</span>
+                            <span className={styles.code}>Código</span>
                             <span>Preço</span>
                             <span>Status</span>
                         </div>
@@ -70,9 +70,9 @@ export function ProductCatalog({control, name} : ProductCatalogProps) {
                                     onChange={() => toggleProduct(product.id)}
                                 />
                             </div>
-                            <span>{product.description}</span>
-                            <span>{product.id ?? "-"}</span>
-                            <span>{product.price ? `R$ ${product.price}` : "-"}</span>
+                            <span className={styles.description}>{product.description}</span>
+                            <span className={styles.code}>{product.id ?? "-"}</span>
+                            <span className={styles.price}>{product.price ? `R$ ${product.price}` : "-"}</span>
                             <span 
                                 className={`${styles.statusBadge} ${product.is_sold ? styles.sold : styles.available}`}
                             >

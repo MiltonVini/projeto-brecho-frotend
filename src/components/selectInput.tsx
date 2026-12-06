@@ -38,7 +38,7 @@ export function SelectInput({
           isClearable={true}
           value={options.find((opt) => opt.value === field.value) ?? null}
           onChange={(selected) => field.onChange(selected?.value || "")}
-          className="w-98 p-2 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full max-w-sm py-2 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       )}
     />
