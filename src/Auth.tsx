@@ -4,6 +4,7 @@ import { api } from "./lib/axios";
 import { getApiErrorMessage } from "./lib/apiErrors";
 import { UseBag } from "./hooks/bagHooks";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Button } from "./components/button"
 
 type LoginFormData = {
   email: string;
@@ -47,12 +48,12 @@ export function Auth() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
-        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Projeto Brechó</h2>
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
+        <h2 className="text-2xl font-semibold tracking-tight text-center mb-6 text-gray-900">Projeto Brechó</h2>
 
         {signedUpEmail && (
-          <p className="bg-[#DFF3E7] text-green-800 border border-[#84D19B] rounded-sm p-2 text-sm mb-5">
+          <p className="bg-[#DFF3E7] text-green-800 border border-[#84D19B] rounded-lg p-3 text-sm mb-5">
             Conta criada. Entre com seu e-mail e senha.
           </p>
         )}
@@ -63,7 +64,7 @@ export function Auth() {
             <input
               id="email"
               type="email"
-              className="w-full p-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 transition-colors focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
               {...register("email", { required: "Email é obrigatório" })}
             />
             {errors.email && (
@@ -76,7 +77,7 @@ export function Auth() {
             <input
               id="password"
               type="password"
-              className="w-full p-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 transition-colors focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
               {...register("password", {
                 required: "Senha é obrigatória",
                 minLength: {
@@ -94,16 +95,13 @@ export function Auth() {
             <p role="alert" className="text-red-500 text-sm">{authError}</p>
           )}
 
-          <button
-            type="submit"
-            className="w-full bg-[#CFECF4] text-dark px-4 py-2 rounded-sm hover:bg-[#B0CDEE] transition-colors"
-          >
+          <Button type="submit" className="w-full">
             Entrar
-          </button>
+          </Button>
         </form>
 
         <p className="text-sm text-center mt-6">
-          <Link to="/signup" className="text-[#054AA4]">Criar conta</Link>
+          <Link to="/signup" className="font-medium text-link hover:underline">Criar conta</Link>
         </p>
       </div>
     </div>

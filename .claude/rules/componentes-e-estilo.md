@@ -18,33 +18,44 @@
 | `Modal` | Overlay de sucesso centralizado (`isOpen`, `message`) |
 | `Toast` | Notificação de sucesso no topo (`isOpen`, `message`) |
 | `LoadingModal` | Spinner de carregamento |
+| `Button` | Botão padrão com `variant` `primary` (default), `secondary` ou `success`; repassa props nativas (`type`, `onClick`, `disabled`, `className`) |
+| `StatusBadge` | Selo "Entregue" / "Entrega a Combinar" (`isDelivered`) |
 
 ## Estilização
 
 - **Tailwind CSS v4** é o padrão — classes utilitárias direto no JSX. Não há `tailwind.config`; customizações vão em `src/index.css` via `@theme` se necessário.
 - **CSS Modules** (`components/styles/<componente>.module.css`, importado como `styles`) apenas quando o estilo for complexo demais para utilitárias (posicionamento fixo, grids de tabela, animações). Não crie CSS global.
-- Classes condicionais com template literal: `` className={`base ${cond ? 'a' : 'b'}`} ``. Se a lógica se repetir, extraia para uma função/constante (ex.: `isDeliveredFieldClass`).
+- Classes condicionais com template literal: `` className={`base ${cond ? 'a' : 'b'}`} ``. Se a lógica se repetir, extraia para uma função/constante (ex.: `variantClasses` em `Button`).
 - Ícones: **apenas `@phosphor-icons/react`**, com `size` explícito (22 na sidebar, 24–32 em buscas/listas, 48 em modal).
 - Datas exibidas com `date-fns`: `format(new Date(valor), 'dd/MM/yyyy')`.
 - Valores monetários exibidos como `` `R$ ${valor}` ``.
 
-## Paleta (valores usados no projeto)
+## Paleta e tokens
 
-Use as mesmas cores para manter consistência visual:
+As cores do projeto são tokens em `src/index.css` (`@theme`). Use as classes geradas em vez do hex:
+
+| Token | Valor | Classes |
+|---|---|---|
+| `primary` | `#CFECF4` / hover `#B0CDEE` | `bg-primary hover:bg-primary-hover` |
+| `secondary` | `#CFE0F4` / hover `#B0D0EF` | `bg-secondary hover:bg-secondary-hover` |
+| `success` | `#84D19B` / hover `#6FBF87` | `bg-success hover:bg-success-hover` |
+| `link` | `#054AA4` | `text-link` |
+
+Padrões visuais (mantenha em telas novas):
 
 | Papel | Classes |
 |---|---|
-| Botão primário (submit) | `bg-[#CFECF4] hover:bg-[#B0CDEE] text-dark px-4 py-2 rounded-sm transition-colors` |
-| Botão secundário | `bg-[#CFE0F4] hover:bg-[#B0D0EF] text-gray-800` |
-| Botão de sucesso/ação positiva | `bg-[#84D19B] hover:bg-[#6FBF87] text-white` |
-| Status "Entregue" | `bg-[#DFF3E7] text-green-800 border-[#84D19B]` |
-| Status "Entrega a Combinar" | `bg-[#FDFCD4] text-yellow-800 border-[#F4F493]` |
-| Link em tabela | `text-[#054AA4]` |
-| Input padrão | `w-full p-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500` |
+| Fundo da aplicação | `bg-gray-50` (já aplicado no `body`) |
+| Título de página | `text-2xl font-semibold tracking-tight text-gray-900 mb-6` |
+| Card | `bg-white p-5 md:p-6 rounded-xl border border-gray-200 shadow-sm` (formulário: com `max-w-xl`) |
+| Input | `w-full px-3 py-2 bg-white border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 transition-colors focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20` |
 | Label | `block text-sm font-medium text-gray-700 mb-1` |
-| Card de formulário | `max-w-xl bg-white p-6 rounded-xl shadow-md` |
+| Botão | componente `Button` (não repita as classes) |
+| Status de sacolinha | componente `StatusBadge` |
+| Link | `font-medium text-link hover:underline` |
+| Tabela | container `rounded-xl border border-gray-200 bg-white shadow-sm`; `thead` com `bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500`; linhas com `border-b border-gray-100 hover:bg-gray-50` |
 
-Se uma mesma combinação de cores aparecer em vários lugares em código novo, prefira registrá-la como token (`@theme` em `index.css`) ou extrair um componente (ex.: `Button`, `StatusBadge`) em vez de repetir hex arbitrário.
+Cor nova que se repete → registre como token em `@theme`, não espalhe hex arbitrário.
 
 ## Textos da UI
 

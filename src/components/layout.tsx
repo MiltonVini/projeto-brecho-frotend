@@ -30,7 +30,7 @@ export function Layout({ children }: LayoutProps) {
 
     return (
         <div className="min-h-screen">
-            <header className="sticky top-0 z-30 flex items-center gap-3 h-14 px-4 bg-white border-b border-gray-200 lg:hidden">
+            <header className="sticky top-0 z-30 flex items-center gap-3 h-14 px-4 bg-white/90 backdrop-blur border-b border-gray-200 lg:hidden">
                 <button
                     type="button"
                     aria-label="Abrir menu"
@@ -41,7 +41,7 @@ export function Layout({ children }: LayoutProps) {
                 >
                     <List size={24} />
                 </button>
-                <span className="text-lg font-semibold">Projeto Brechó</span>
+                <span className="text-base font-semibold tracking-tight">Projeto Brechó</span>
             </header>
 
             {isSidebarOpen && (
@@ -54,7 +54,7 @@ export function Layout({ children }: LayoutProps) {
 
             <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
 
-            <main className="p-4 md:p-6 lg:ml-64">
+            <main className="p-4 md:p-6 lg:p-8 lg:ml-64">
                 {children}
             </main>
         </div>

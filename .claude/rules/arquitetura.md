@@ -72,7 +72,7 @@ Toda página interna é envolvida por `<Layout>` (`components/layout.tsx`). Nunc
 
 ```tsx
 <Layout>
-  <h3 className="text-2xl font-semibold mb-6">Título</h3>
+  <h3 className="text-2xl font-semibold tracking-tight text-gray-900 mb-6">Título</h3>
   {/* conteúdo */}
 </Layout>
 ```
@@ -81,6 +81,6 @@ Comportamento do `Layout`:
 
 - **`lg:` (≥ 1024px):** sidebar fixa à esquerda (16rem) e conteúdo com `lg:ml-64`.
 - **Abaixo de `lg`:** cabeçalho fixo no topo com botão ☰. A sidebar abre como menu deslizante sobre o conteúdo, com fundo escurecido, e fecha ao clicar fora, ao clicar num link, no botão X ou com Esc.
-- O `<main>` já aplica o padding (`p-4 md:p-6`). As páginas não devem adicionar padding externo próprio.
+- O `<main>` já aplica o padding (`p-4 md:p-6 lg:p-8`). As páginas não devem adicionar padding externo próprio.
 
 O app é **mobile-first**: escreva as classes base para celular e acrescente `md:`/`lg:`/`xl:`/`2xl:` para telas maiores. Não use larguras fixas (`w-[15rem]`, `w-98`, `w-5/6`) sem uma alternativa para telas pequenas.
