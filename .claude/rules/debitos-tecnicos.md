@@ -37,6 +37,6 @@ Não adicione delays artificiais em código novo.
 - Rotas não são protegidas por autenticação; não há tratamento de 401.
 - Item "Cadastrar Sacolinha" da sidebar aponta para `to=""`.
 - O botão "Adicionar Venda" em `BagDetails` não tem ação.
-- Responsividade mobile em andamento: `Layout`, `BagDetails`, `Sales`, `SelectInput`, `ProductCatalog` e `Toast` já são responsivos; as demais telas ainda não foram revisadas em telas pequenas.
+- Responsividade: todas as telas foram revisadas de 360px a 1440px. Mantenha o padrão mobile-first em telas novas e confira em celular antes de entregar.
 - `index.html` com `lang="en"` apesar da UI em pt-BR.
 - Dependências `dotenv` e `@types/node` em `dependencies` sem uso no frontend (Vite já carrega `.env`).
