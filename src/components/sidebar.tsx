@@ -1,6 +1,6 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import styles from './styles/sidebar.module.css'
-import { Bag, Tag, User, ShoppingCart, TShirt, X, SignOut } from '@phosphor-icons/react'
+import { Bag, Tag, User, ShoppingCart, TShirt, X, SignOut, Headset, Wallet } from '@phosphor-icons/react'
 import { useAuth } from '../hooks/authHooks'
 import { UseBag } from '../hooks/bagHooks'
 
@@ -8,6 +8,15 @@ interface SidebarProps {
     isOpen: boolean
     onClose: () => void
 }
+
+const linkClassName = ({ isActive }: { isActive: boolean }) =>
+    `${styles.linkItem} ${isActive ? styles.active : ''}`
+
+// módulos planejados: aparecem no menu, mas ainda sem página
+const comingSoonItems = [
+    { label: 'Central de Atendimento', Icon: Headset },
+    { label: 'Gestão Financeira', Icon: Wallet },
+]
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
     const { signOut } = useAuth()
@@ -23,8 +32,13 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
     return (
         <aside id="sidebar" className={`${styles.sidebar} ${isOpen ? styles.open : ''}`}>
-            <div className="flex items-center justify-between">
-                <h2>Projeto Brechó</h2>
+            <div className="flex items-center justify-between px-2">
+                <div className="flex items-center gap-2">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-gray-900">
+                        <Bag size={18} weight="bold" />
+                    </span>
+                    <h2>Projeto Brechó</h2>
+                </div>
                 <button
                     type="button"
                     aria-label="Fechar menu"
@@ -35,42 +49,58 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                 </button>
             </div>
             <hr />
-            <ul>
+            <ul className={styles.nav}>
                 <li>
-                    <Link to="/bags" className={styles.linkItem} onClick={onClose}>
+                    <NavLink to="/bags" end className={linkClassName} onClick={onClose}>
                         <Bag size={22} /> Sacolinhas
-                    </Link>
+                    </NavLink>
                 </li>
                 <li>
-                    <Link to="/sales" className={styles.linkItem} onClick={onClose}>
+                    <NavLink to="/sales" end className={linkClassName} onClick={onClose}>
                         <Tag size={22} /> Vendas
-                    </Link>
+                    </NavLink>
                 </li>
                 <li>
-                    <Link to="/bags/new" className={styles.linkItem} onClick={onClose}>
+                    <NavLink to="/bags/new" end className={linkClassName} onClick={onClose}>
                         <ShoppingCart  size={22} /> Cadastrar Sacolinha
-                    </Link>
+                    </NavLink>
                 </li>
                 <li>
-                    <Link to="/products" className={styles.linkItem} onClick={onClose}>
+                    <NavLink to="/products" end className={linkClassName} onClick={onClose}>
                         <TShirt size={22} /> Cadastrar Produto
-                    </Link>
+                    </NavLink>
                 </li>
                 <li>
-                    <Link to="/clients" className={styles.linkItem} onClick={onClose}>
+                    <NavLink to="/clients" end className={linkClassName} onClick={onClose}>
                         <User size={22} /> Cadastrar Cliente
-                    </Link>
+                    </NavLink>
                 </li>
-                <li>
-                    <button
-                        type="button"
-                        onClick={handleSignOut}
-                        className="flex w-full items-center gap-2 p-[10px] text-base text-left rounded-md cursor-pointer hover:bg-gray-100"
-                    >
-                        <SignOut size={22} /> Sair
-                    </button>
-                </li>
+                {comingSoonItems.map(({ label, Icon }) => (
+                    <li key={label}>
+                        <span
+                            aria-disabled="true"
+                            title="Em breve"
+                            className={`${styles.linkItem} ${styles.disabled}`}
+                        >
+                            <Icon size={22} />
+                            <span className={styles.soonLabel}>
+                                {label}
+                                <span className={styles.soonBadge}>Em breve</span>
+                            </span>
+                        </span>
+                    </li>
+                ))}
             </ul>
+
+            <div className={styles.footer}>
+                <button
+                    type="button"
+                    onClick={handleSignOut}
+                    className="flex w-full items-center gap-3 px-3 py-2 text-sm font-medium text-gray-600 text-left rounded-lg cursor-pointer hover:bg-gray-100 hover:text-gray-900"
+                >
+                    <SignOut size={22} /> Sair
+                </button>
+            </div>
         </aside>
     )
 }

@@ -38,7 +38,13 @@ export function SelectInput({
           isClearable={true}
           value={options.find((opt) => opt.value === field.value) ?? null}
           onChange={(selected) => field.onChange(selected?.value || "")}
-          className="w-full max-w-sm py-2 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full max-w-sm py-2 text-sm"
+          // mesmo acabamento dos inputs nativos (cantos, borda e foco)
+          theme={(theme) => ({
+            ...theme,
+            borderRadius: 8,
+            colors: { ...theme.colors, primary: "#3b82f6", primary25: "#eff6ff", primary50: "#dbeafe", neutral20: "#d1d5db" },
+          })}
         />
       )}
     />

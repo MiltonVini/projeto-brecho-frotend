@@ -4,6 +4,7 @@ import axios from "axios"
 import { Link, useNavigate } from "react-router-dom"
 import { useAuth } from "./hooks/authHooks"
 import { getApiErrorMessage } from "./lib/apiErrors"
+import { Button } from "./components/button"
 
 interface ISignUpPageFormInput {
   name: string
@@ -12,7 +13,7 @@ interface ISignUpPageFormInput {
   password_confirmation: string
 }
 
-const inputClassName = "w-full p-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+const inputClassName = "w-full px-3 py-2 bg-white border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 transition-colors focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
 const labelClassName = "block text-sm font-medium text-gray-700 mb-1"
 
 export function SignUp() {
@@ -46,9 +47,9 @@ export function SignUp() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
-        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Criar conta</h2>
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
+        <h2 className="text-2xl font-semibold tracking-tight text-center mb-6 text-gray-900">Criar conta</h2>
 
         <form onSubmit={handleSubmit(handleSignUp)} noValidate className="space-y-5">
           <div>
@@ -109,17 +110,13 @@ export function SignUp() {
             <p role="alert" className="text-red-500 text-sm">{signUpError}</p>
           )}
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full bg-[#CFECF4] text-dark px-4 py-2 rounded-sm hover:bg-[#B0CDEE] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-          >
+          <Button type="submit" disabled={isSubmitting} className="w-full">
             Criar conta
-          </button>
+          </Button>
         </form>
 
         <p className="text-sm text-center mt-6">
-          <Link to="/" className="text-[#054AA4]">Já tenho conta</Link>
+          <Link to="/" className="font-medium text-link hover:underline">Já tenho conta</Link>
         </p>
       </div>
     </div>
