@@ -36,9 +36,9 @@ export function Products() {
     return (
         <Layout>
             <div>
-                <div className="max-w-xl bg-white p-6 rounded-xl shadow-md">
-                    <h3 className="text-2xl font-semibold mb-6">Cadastrar Produto</h3>
+                <h3 className="text-2xl font-semibold mb-6">Cadastrar Produto</h3>
 
+                <div className="max-w-xl bg-white p-6 rounded-xl shadow-md">
                     <form onSubmit={handleSubmit(handleCreateProduct)}> 
                         <Label 
                             text="Descrição do Produto"
