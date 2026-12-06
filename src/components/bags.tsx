@@ -2,6 +2,7 @@ import { format } from "date-fns"
 import { UseBag } from "../hooks/bagHooks"
 import { useNavigate } from "react-router-dom"
 import { LoadingModal } from "./loadingModal"
+import { StatusBadge } from "./statusBadge"
 
 export function Bags() {
     const { bags, isLoading, searchTerm, filters } = UseBag()
@@ -12,11 +13,6 @@ export function Bags() {
         navigate(`/bag/${id}`)
     }
 
-    const isDeliveredFieldClass = (isDelivered: boolean) => {
-        const className = isDelivered ? 'bg-[#DFF3E7] text-green-800 border-[#84D19B]' : 'bg-[#FDFCD4] text-yellow-800 border-[#F4F493]'
-
-        return className
-    }
 
     const filteredBags = bags?.filter((bag) => bag.client.instagram_name.toLowerCase().includes(searchTerm.toLowerCase()))
 
@@ -24,14 +20,14 @@ export function Bags() {
     const isStoreEmpty = bags?.length === 0 && filters.is_delivered === undefined && searchTerm === ""
 
     return (
-        <div className="w-full 2xl:w-5/6 overflow-x-auto rounded-sm border border-gray-300">
-            <table className="w-full bg-white">
-                <thead className="border-b border-dark">
+        <div className="w-full 2xl:w-5/6 overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+            <table className="w-full text-sm">
+                <thead className="bg-gray-50 border-b border-gray-200 text-xs font-semibold uppercase tracking-wide text-gray-500">
                     <tr>
-                        <th className="px-3 md:px-6 md:min-w-64 py-3 text-left rounded-tl-lg">Cliente</th>
+                        <th className="px-3 md:px-6 md:min-w-64 py-3 text-left">Cliente</th>
                         <th className="px-3 md:px-6 py-3 text-center">Status</th>
                         <th className="hidden md:table-cell px-6 py-3 text-center">Data de Criação</th>
-                        <th className="hidden xl:table-cell px-6 py-3 text-center rounded-tr-lg">Data de Entrega</th>
+                        <th className="hidden xl:table-cell px-6 py-3 text-center">Data de Entrega</th>
                     </tr>
                 </thead>
                 {
@@ -58,10 +54,10 @@ export function Bags() {
                         }
                         {
                             filteredBags?.map((bag) => (
-                                <tr key={bag.id} className="border-b border-dark">
-                                    <td className="px-3 md:px-6 py-3 text-left">
+                                <tr key={bag.id} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50 transition-colors">
+                                    <td className="px-3 md:px-6 py-3.5 text-left">
                                         <button 
-                                            className="text-[#054AA4] text-left [overflow-wrap:anywhere] bg-transparent border-0 cursor-pointer"
+                                            className="text-link font-medium text-left [overflow-wrap:anywhere] bg-transparent border-0 cursor-pointer hover:underline"
                                             onClick={() => handleRedirect(bag.id)}    
                                         >
                                             {bag.client.instagram_name}
@@ -72,9 +68,7 @@ export function Bags() {
                                         </p>
                                     </td>
                                     <td className="px-3 md:px-6 py-3 text-center">
-                                        <span className={`inline-block whitespace-nowrap px-3 py-1 text-sm md:px-4 md:py-2 md:text-base rounded-xl ${isDeliveredFieldClass(bag.is_delivered)}`}>
-                                            {bag.is_delivered ? 'Entregue' : 'Entrega a Combinar'}
-                                        </span>
+                                        <StatusBadge isDelivered={bag.is_delivered} />
                                     </td>
                                     <td className="hidden md:table-cell px-6 py-3 text-center">{format(new Date(bag.created_at), 'dd/MM/yyyy')}</td>
                                     <td className="hidden xl:table-cell px-6 py-3 text-center">{bag.delivered_at ? format(new Date(bag.delivered_at), 'dd/MM/yyyy') : '-'}</td>

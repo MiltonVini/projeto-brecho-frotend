@@ -38,7 +38,7 @@ export function ProductCatalog({control, name} : ProductCatalogProps) {
                 return (
                     <div className="my-2">
                         <div className={styles.searchWrapper}>
-                            <MagnifyingGlass size={32} color="#1c1c1c" className={styles.searchIcon} />
+                            <MagnifyingGlass size={18} className={styles.searchIcon} />
                             <input
                                 type="text"
                                 placeholder="Buscar produto..."
@@ -65,6 +65,7 @@ export function ProductCatalog({control, name} : ProductCatalogProps) {
                             >
                             <div className={styles.checkbox}>
                                 <input
+                                    className="h-4 w-4 accent-blue-600"
                                     type="checkbox"
                                     checked={value.includes(product.id)}
                                     onChange={() => toggleProduct(product.id)}

@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+/* paleta do projeto como tokens: bg-primary, hover:bg-primary-hover, text-link... */
+@theme {
+  --color-primary: #CFECF4;
+  --color-primary-hover: #B0CDEE;
+  --color-secondary: #CFE0F4;
+  --color-secondary-hover: #B0D0EF;
+  --color-success: #84D19B;
+  --color-success-hover: #6FBF87;
+  --color-link: #054AA4;
+}
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-800 antialiased;
+  }
+}

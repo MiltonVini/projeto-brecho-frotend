@@ -7,6 +7,7 @@ import { Modal } from "./components/modal"
 import { SelectInput } from "./components/selectInput"
 import { UseBag } from "./hooks/bagHooks"
 import { getApiErrorMessage } from "./lib/apiErrors"
+import { Button } from "./components/button"
 
 interface ICreateBagFormInput {
     client_id: string
@@ -59,13 +60,13 @@ export function NewBag() {
 
     return (
         <Layout>
-            <h3 className="text-2xl font-semibold mb-6">Cadastrar Sacolinha</h3>
+            <h3 className="text-2xl font-semibold tracking-tight text-gray-900 mb-6">Cadastrar Sacolinha</h3>
 
-            <div className="max-w-xl bg-white p-6 rounded-xl shadow-md">
+            <div className="max-w-xl bg-white p-5 md:p-6 rounded-xl border border-gray-200 shadow-sm">
                 {hasLoadedClients && clients.length === 0 && !createBagError ? (
                     <p className="text-gray-700">
                         Nenhum cliente cadastrado. Cadastre um cliente antes de criar uma sacolinha.{" "}
-                        <Link to="/clients" className="text-[#054AA4]">Cadastrar cliente</Link>
+                        <Link to="/clients" className="font-medium text-link hover:underline">Cadastrar cliente</Link>
                     </p>
                 ) : (
                     <form onSubmit={handleSubmit(handleCreateNewBag)} className="space-y-4">
@@ -88,13 +89,9 @@ export function NewBag() {
                             <p role="alert" className="text-red-500 text-sm">{createBagError}</p>
                         )}
 
-                        <button
-                            type="submit"
-                            disabled={isSubmitting}
-                            className="bg-[#CFECF4] text-dark px-4 py-2 rounded-sm hover:bg-[#B0CDEE] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-                        >
+                        <Button type="submit" disabled={isSubmitting}>
                             Cadastrar
-                        </button>
+                        </Button>
                     </form>
                 )}
 

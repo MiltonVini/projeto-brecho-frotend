@@ -6,6 +6,7 @@ import { SelectInput } from "./components/selectInput"
 import { ProductCatalog } from "./components/productCatalog"
 import { Modal } from "./components/modal"
 import { getApiErrorMessage } from "./lib/apiErrors"
+import { Button } from "./components/button"
 
 interface IInsertSalesFormInput {
     client_id: string
@@ -77,9 +78,9 @@ export function Sales() {
     return (
         <Layout>
             <div>
-                <h3 className="text-2xl font-semibold mb-2">Inserir uma Venda</h3>
+                <h3 className="text-2xl font-semibold tracking-tight text-gray-900 mb-6">Inserir uma Venda</h3>
 
-                <div className="bg-white p-4 md:p-6 rounded-xl shadow-sm">
+                <div className="bg-white p-4 md:p-6 rounded-xl border border-gray-200 shadow-sm">
                     <form onSubmit={handleSubmit(handleInsertSales)}>
                         <label htmlFor="client_id" className="block text-sm font-medium text-gray-700 mb-1">
                             Cliente
@@ -104,7 +105,7 @@ export function Sales() {
 
                         {
                             selectedClientId && (
-                                <div className="m-2">
+                                <div className="my-2">
                                 <label htmlFor="bag_id" className="block text-sm font-medium text-gray-700 mb-1">
                                     Sacolinha
                                 </label>
@@ -118,7 +119,7 @@ export function Sales() {
                                                 {...register("bag_id")}
                                             />
         
-                                        <div className="border border-green-200 bg-green-50 p-4 rounded-md shadow-sm mb-4">
+                                        <div className="border border-green-200 bg-green-50 p-4 rounded-lg mb-4">
                                             <p className="text-sm text-green-800 font-medium">
                                                 Este cliente já possui uma sacolinha ativa.
                                             </p>
@@ -128,20 +129,19 @@ export function Sales() {
                                         </>
         
                                     ) : (
-                                        <div className="border border-blue-200 bg-blue-50 p-4 rounded-md shadow-sm mb-4">
+                                        <div className="border border-blue-200 bg-blue-50 p-4 rounded-lg mb-4">
                                             <p className="text-sm text-blue-700 font-medium mb-1">
                                                 Cliente não possui uma sacolinha ativa.
                                             </p>
                                             <p className="text-sm text-blue-600 mb-3">
                                                 Clique no botão abaixo para criar uma nova sacolinha.
                                             </p>
-                                            <button
-                                                type="button"
-                                                className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors"
+                                            <Button
+                                                variant="secondary"
                                                 onClick={() => handleCreateClientBag(selectedClientId)}
                                             >
                                                 Criar Sacolinha
-                                            </button>
+                                            </Button>
                                         </div>     
                                     )
                                 }
@@ -151,15 +151,12 @@ export function Sales() {
 
 
                         {salesError && (
-                            <p role="alert" className="m-2 text-red-500 text-sm">{salesError}</p>
+                            <p role="alert" className="my-2 text-red-500 text-sm">{salesError}</p>
                         )}
 
-                        <button 
-                            type="submit"
-                            className="m-2 bg-[#CFECF4] text-dark px-4 py-2 rounded-sm hover:bg-[#B0CDEE] transition-colors"
-                        >
+                        <Button type="submit" className="mt-2">
                             Inserir
-                        </button>
+                        </Button>
                     </form>
 
                     <Modal 

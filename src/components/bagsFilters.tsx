@@ -18,14 +18,14 @@ export function BagsFilters() {
     }
 
     return (
-        <div className="my-4 md:m-4 flex flex-wrap gap-2 md:gap-4 items-center">
-        <span>Filtros</span>
+        <div className="mb-4 flex flex-wrap gap-2 md:gap-3 items-center">
+        <span className="text-sm font-medium text-gray-500">Filtros</span>
         <button
             className={`
-              px-3 py-1.5 text-sm md:px-4 md:py-2 md:text-base whitespace-nowrap font-medium rounded-lg border-2 transition-all duration-300 ease-in-out shadow-md
+              px-3 py-1.5 text-sm whitespace-nowrap font-medium rounded-full border transition-colors shadow-sm
               ${filters.is_delivered === true 
-                ? 'border-blue-600 bg-[#CFE0F4] text-dark hover:bg-[#B0CDEE] active:bg-[#95B7D6]' 
-                : 'border-transparent bg-[#CFECF4] text-dark hover:bg-[#B0D8E8] active:bg-[#A0C8D8]'}
+                ? 'border-blue-500 bg-secondary text-link' 
+                : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'}
             `}
             onClick={() => handleFilterButtonClick({ is_delivered: true })}
         >
@@ -33,28 +33,28 @@ export function BagsFilters() {
         </button>
         <button
             className={`
-              px-3 py-1.5 text-sm md:px-4 md:py-2 md:text-base whitespace-nowrap font-medium rounded-lg border-2 transition-all duration-300 ease-in-out shadow-md
+              px-3 py-1.5 text-sm whitespace-nowrap font-medium rounded-full border transition-colors shadow-sm
               ${filters.is_delivered === false 
-                ? 'border-blue-600 bg-[#CFE0F4] text-dark hover:bg-[#B0CDEE] active:bg-[#95B7D6]' 
-                : 'border-transparent bg-[#CFECF4] text-dark hover:bg-[#B0D8E8] active:bg-[#A0C8D8]'}
+                ? 'border-blue-500 bg-secondary text-link' 
+                : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'}
             `}
             onClick={() => handleFilterButtonClick({ is_delivered: false })}
         >
           Entrega a Combinar
         </button>
         <div className="flex items-center gap-2 md:gap-4 w-full sm:w-auto">
-        <span>Cliente</span>
+        <span className="text-sm font-medium text-gray-500">Cliente</span>
         <div className="relative flex-1 sm:flex-none sm:w-[16rem]">
           <MagnifyingGlass 
-            size={24} 
-            className="absolute top-1/2 left-3 transform -translate-y-1/2 text-gray-500" 
+            size={18} 
+            className="absolute top-1/2 left-3 transform -translate-y-1/2 text-gray-400" 
           />
           <input
             type="text"
             placeholder="Digite o @ ou nome do cliente"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10 pr-3 py-2 w-full text-sm border-2 border-[#ccc] rounded-sm bg-[#ECFAFE] focus:outline-none"
+            className="pl-9 pr-3 py-2 w-full text-sm bg-white border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 transition-colors focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
           />
         </div>
         </div>
