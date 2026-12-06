@@ -79,7 +79,7 @@ export function Sales() {
             <div>
                 <h3 className="text-2xl font-semibold mb-2">Inserir uma Venda</h3>
 
-                <div className="bg-white p-6 rounded-xl shadow-sm">
+                <div className="bg-white p-4 md:p-6 rounded-xl shadow-sm">
                     <form onSubmit={handleSubmit(handleInsertSales)}>
                         <label htmlFor="client_id" className="block text-sm font-medium text-gray-700 mb-1">
                             Cliente
