@@ -8,11 +8,13 @@
     border-radius: 6px;
   }
   
+  /* mobile: sem a coluna de codigo (UUID), que nao cabe na largura */
   .row {
     display: grid;
-    grid-template-columns: 40px 2fr 1fr 1fr 1fr;
+    grid-template-columns: 28px minmax(0, 1fr) 76px 84px;
+    column-gap: 10px;
     align-items: center;
-    padding: 10px 12px;
+    padding: 10px 8px;
     border-bottom: 1px solid #ddd;
     border-radius: 4px;
     background-color: white;
@@ -34,11 +36,39 @@
     display: flex;
     justify-content: center;
   }
+
+  .description {
+    overflow-wrap: anywhere;
+  }
+
+  .price {
+    white-space: nowrap;
+  }
+
+  .code {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .row {
+      grid-template-columns: 40px 2fr 2fr 1fr 1fr;
+      column-gap: 16px;
+      padding: 10px 12px;
+    }
+
+    .code {
+      display: block;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+      color: #555;
+    }
+  }
     
 
   .searchWrapper {
     position: relative;
-    width: 300px;
+    width: 100%;
+    max-width: 300px;
     margin-bottom: 16px;
   }
   

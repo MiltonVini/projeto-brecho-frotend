@@ -37,6 +37,6 @@ Não adicione delays artificiais em código novo.
 - Rotas não são protegidas por autenticação; não há tratamento de 401.
 - Item "Cadastrar Sacolinha" da sidebar aponta para `to=""`.
 - O botão "Adicionar Venda" em `BagDetails` não tem ação.
-- Responsividade mobile em andamento: o `Layout` já é responsivo, mas o conteúdo de algumas telas ainda usa larguras fixas (`w-5/6`, `w-[15rem]`, `w-98`, grid fixo do `ProductCatalog`, `left: 40%` do `Toast`).
+- Responsividade mobile em andamento: `Layout`, `BagDetails`, `Sales`, `SelectInput`, `ProductCatalog` e `Toast` já são responsivos; as demais telas ainda não foram revisadas em telas pequenas.
 - `index.html` com `lang="en"` apesar da UI em pt-BR.
 - Dependências `dotenv` e `@types/node` em `dependencies` sem uso no frontend (Vite já carrega `.env`).
